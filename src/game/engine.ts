@@ -139,6 +139,7 @@ export class Game implements GameApi {
   setPiece: SetPiece | null = null;
   turnOver = false;
   busy = false;
+  private keepersPlaced = false;
   substitutionsFor: { side: Side; max: number } | null = null;
   penaltyKicks: Record<Side, boolean[]> | null = null;
   sides: Record<Side, SideState>;
@@ -1172,9 +1173,16 @@ export class Game implements GameApi {
     this.say(t('game.log.startingKeeper', { team: S.name, player: cardName(inst.cardId) }), side, 'play');
   }
 
-  async start(): Promise<void> {
+  /** Both starting keepers, once (the UI places them before the "VS" screen). */
+  placeStartingKeepers(): void {
+    if (this.keepersPlaced) return;
+    this.keepersPlaced = true;
     this.placeStartingKeeper('A');
     this.placeStartingKeeper('B');
+  }
+
+  async start(): Promise<void> {
+    this.placeStartingKeepers();
     this.draw('A', 7);
     this.draw('B', 7);
     this.ball = { owner: this.firstSide, zone: 1 };

@@ -63,12 +63,14 @@ export function startGame(): void {
     delay: 700,
     turnGate: waitForTurnBanner,
   });
+  // the keepers are on the pitch before the "VS" screen, so they never animate over a dialog
+  g.placeStartingKeepers();
   ui.g = g;
   ui.human = human;
   ui.screen = 'game';
   ui.modal = null;
   ui.techSel = {};
-  ui.seen = 0;
+  ui.seen = g.log.length;
   ui.toast = null;
   ui.hidden.clear();
   ui.lastTurn = null;
