@@ -63,7 +63,7 @@ export const game = {
   modes: {
     friendly: { name: 'Amistoso', text: 'El empate vale. Ideal para aprender.' },
     knockout: { name: 'Eliminatoria', text: 'Si hay empate, se define por penales.' },
-    cup: { name: 'Copa', text: 'Empate: alargue de 2 rondas con gol de oro, y después penales.' },
+    cup: { name: 'Copa', text: 'Empate: alargue de 2 tiempos de 5 rondas con gol de oro, y después penales.' },
   },
 
   /** Where the ball arrives, from the attacking side's point of view. */
@@ -166,7 +166,9 @@ export const game = {
     substitution: 'Cambio de {team}: sale {player} (vuelve a la mano).',
     noSubstitutions: '{team} no hace cambios.',
     halftime: 'Entretiempo. Cada equipo puede hacer hasta 2 cambios y roba 1 carta (charla técnica).',
-    extraTime: 'Empate: ¡alargue! Dos rondas con gol de oro. Cada equipo roba 1 carta y puede hacer 1 cambio.',
+    extraTime:
+      'Empate: ¡alargue! Dos tiempos de 5 rondas con gol de oro. Cada equipo roba 1 carta y puede hacer 1 cambio.',
+    extraTimeBreak: 'Fin del primer tiempo del alargue. Saca el otro equipo.',
     comeback: '{card}: la tribuna empuja, {team} gana 1 de Momentum extra.',
     turn: "Ronda {round} ({minute}'), turno de {team}.",
     discard: '{team} descarta {card} (máximo 8 cartas).',

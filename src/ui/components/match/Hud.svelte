@@ -1,5 +1,6 @@
 <!-- Top bar: brand, scoreboard with clock and round, shared conditions and buttons. -->
 <script lang="ts">
+  import SoundButtons from '../SoundButtons.svelte';
   import type { Game } from '../../../game/engine';
   import type { Side } from '../../../game/types';
   import { t } from '../../../i18n';
@@ -20,7 +21,7 @@
       score: { ...g.score },
       on: { A: on('A'), B: on('B') },
       clock: clockText(g),
-      round: t('ui.hud.round', { round: currentRound(g), max: g.maxRound }),
+      round: t(g.inExtraTime() ? 'ui.hud.extraTimeRound' : 'ui.hud.round', { round: currentRound(g), max: g.maxRound }),
     };
   });
 </script>
@@ -41,6 +42,7 @@
   <div class="hud-right">
     <Conditions {g} />
     <div class="top-buttons">
+      <SoundButtons />
       <button class="top-btn log-button" onclick={() => openModal({ kind: 'log' })}>{t('ui.hud.log')}</button>
       <button
         class="top-btn"

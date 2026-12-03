@@ -8,6 +8,7 @@
   import { lineName, liveStats } from '../../view/match';
   import Card from '../cards/Card.svelte';
   import Overlay from './Overlay.svelte';
+  import ZoomCard from './ZoomCard.svelte';
 
   let { g, q }: { g: Game; q: Question } = $props();
 
@@ -38,7 +39,7 @@
         {#if s.fewCheap}<b class="warning">{t('ui.ask.fewCheap')}</b>{/if}
       </p>
       <div class="card-grid hand-grid">
-        {#each s.hand as c (c.uid)}<Card cardId={c.cardId} data-cid={c.cardId} />{/each}
+        {#each s.hand as c (c.uid)}<ZoomCard cardId={c.cardId} data-cid={c.cardId} whole />{/each}
       </div>
       <div class="button-row">
         <button class="btn-big" onclick={() => answerAsk(false)}>{t('ui.ask.keep')}</button>
@@ -49,7 +50,7 @@
     </div>
   {:else if q.kind === 'scry'}
     <div class="dialog row ask">
-      <Card cardId={q.top.cardId} />
+      <ZoomCard cardId={q.top.cardId} />
       <div class="dialog-body">
         <h3>{t('ui.ask.topCard')}</h3>
         <p class="muted">{t('ui.ask.topCardText')}</p>

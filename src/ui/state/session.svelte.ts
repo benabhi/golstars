@@ -16,8 +16,10 @@ import type { MatchMode, Side } from '../../game/types';
 import { animateFrom, snapshot } from '../fx/flip';
 import { showTurnBanner } from '../fx/banner';
 import { goalCelebration } from '../fx/goal';
+import { sfx } from '../audio/audio';
 import { t } from '../../i18n';
 import type { HumanController } from './human';
+import type { LiveStats } from '../components/cards/Card.svelte';
 import { storage } from './storage';
 
 export type HandType = 'player' | 'technique' | 'quick' | 'tactic' | 'condition' | 'equipment';
@@ -26,11 +28,17 @@ export type Modal =
   | { kind: 'help' }
   | { kind: 'deck'; id: string }
   | { kind: 'final' }
-  | { kind: 'show'; id: string }
+  | { kind: 'show'; id: string; live?: LiveStats | null; back?: Modal | null }
   | { kind: 'pile'; side: Side; which: 'deck' | 'bench' | 'sentOff' }
   | { kind: 'hand'; uid: number }
   | { kind: 'unit'; uid: number }
   | { kind: 'log' };
+
+/** The "VS" screen before kick-off: both coaches and who is ready. */
+export interface Versus {
+  coaches: Record<Side, string>;
+  ready: Record<Side, boolean>;
+}
 
 export interface Toast {
   text: string;
@@ -52,6 +60,7 @@ export const ui = {
   g: null as Game | null,
   human: null as HumanController | null,
   modal: null as Modal | null,
+  versus: null as Versus | null,
   /** Technique picked for each action ("type:actor" -> card uid). */
   techSel: {} as Record<string, number | undefined>,
   toast: null as Toast | null,
@@ -145,15 +154,21 @@ function checkLog(g: Game): void {
   if (fresh <= 0) return;
   ui.seen = g.log.length;
   const news = g.log.slice(0, fresh);
-  const goal = news.find((l) => l.kind === 'goal');
+  if (news.some((l) => l.final)) sfx.finalWhistle();
+  else if (news.some((l) => l.kind === 'play')) sfx.card();
+  // the final whistle is logged with the goal style, but it is not a goal
+  const goal = news.find((l) => l.kind === 'goal' && !l.final);
   if (goal) {
     const subtitle = goal.goal ? t('ui.fx.goalSubtitle', goal.goal) : goal.text;
     goalCelebration(subtitle, goal.side);
+    sfx.goal();
     ui.toast = null;
     return;
   }
   const pick = news.find((l) => ['ok', 'warn'].includes(l.kind) || (l.kind === 'info' && l.toast));
   if (!pick) return;
+  if (pick.kind === 'ok') (pick.side === 'B' ? sfx.bad : sfx.good)();
+  else if (pick.kind === 'warn') sfx.bad();
   ui.toast = { text: pick.text, side: pick.side, n: ++ui.toastN };
   clearTimeout(ui.toastTimer);
   ui.toastTimer = setTimeout(() => {

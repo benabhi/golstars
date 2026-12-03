@@ -201,6 +201,8 @@ export interface LogEntry {
   toast?: boolean;
   /** Goal details, used by the goal celebration. */
   goal?: { team: string; score: string };
+  /** The final whistle (logged with the goal style, but it is not a goal). */
+  final?: boolean;
 }
 
 export interface PlayCheck {

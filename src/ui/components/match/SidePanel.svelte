@@ -67,7 +67,7 @@
       who: g.over ? t('ui.panel.final') : mine ? t('ui.panel.yourTurn') : t('ui.panel.theirTurn'),
       roundLine: t('ui.panel.roundShort', {
         round: currentRound(g),
-        clock: g.round > 10 ? t('ui.panel.extraTime') : clockText(g),
+        clock: g.inExtraTime() ? t('ui.panel.extraTime', { clock: clockText(g) }) : clockText(g),
       }),
       phaseIndex: PHASE_INDEX[g.phase] ?? 1,
       tip: ui.tips && !g.over ? tipHtml(g) : '',

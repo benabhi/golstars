@@ -26,8 +26,8 @@ export function canPlayAnywhere(g: Game, inst: CardInstance): boolean {
   return g.canPlay('A', inst).ok;
 }
 
-/** Match clock: minute, or "Alargue" in extra time. */
-export const clockText = (g: Game): string => (g.round > 10 ? t('ui.hud.extraTime') : g.minute() + "'");
+/** Match clock: the minute (3 per round; 91' to 120' in extra time). */
+export const clockText = (g: Game): string => g.minute() + "'";
 export const currentRound = (g: Game): number => Math.min(g.round, g.maxRound);
 
 export interface Status {

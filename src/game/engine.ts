@@ -63,7 +63,12 @@ const SHOT_KINDS = ['shot', 'freeKick', 'penalty', 'header'];
 const MAX_PER_LINE = 4;
 const HAND_LIMIT = 8;
 const MAX_MOMENTUM = 10;
-const REGULATION_ROUNDS = 10;
+/** Rounds per half: 15 rounds of 3 minutes (45'). */
+export const HALF_ROUNDS = 15;
+export const REGULATION_ROUNDS = HALF_ROUNDS * 2;
+/** Rounds per half of extra time (2 halves of 5 rounds: 15' each). */
+export const EXTRA_HALF_ROUNDS = 5;
+export const MINUTES_PER_ROUND = 3;
 
 /** The ball zone seen from the other side (0 <-> 2, midfield stays, the box becomes their defence). */
 const mirror = (z: BallZone): BallZone => (z <= 2 ? ((2 - z) as BallZone) : 0);
@@ -89,6 +94,8 @@ export interface GameOptions {
   /** Pause after each visible step, in ms (0 in tests). */
   delay?: number;
   first?: Side | null;
+  /** Awaited at the start of every turn (the UI waits for its turn banner there). */
+  turnGate?: (g: Game) => Promise<void>;
 }
 
 type Listener = (g: Game) => void;
@@ -104,6 +111,7 @@ export class Game implements GameApi {
   readonly mode: MatchMode;
   readonly rand: () => number;
   readonly delayMs: number;
+  private readonly turnGate?: (g: Game) => Promise<void>;
   private uidSeq = 1;
   private listeners: Listener[] = [];
 
@@ -145,7 +153,9 @@ export class Game implements GameApi {
     seed = Date.now(),
     delay = 0,
     first = null,
+    turnGate,
   }: GameOptions) {
+    this.turnGate = turnGate;
     this.ctrl = controllers;
     this.mode = mode;
     this.rand = createRng(seed);
@@ -217,9 +227,13 @@ export class Game implements GameApi {
   teamName(s: Side): string {
     return this.sides[s].name;
   }
-  /** Match clock for a round (9 minutes per round). */
+  /** Match clock at the end of the current round (3 minutes per round; 120' with extra time). */
   minute(): number {
-    return Math.min(90, this.round * 9);
+    return Math.min(this.maxRound, this.round) * MINUTES_PER_ROUND;
+  }
+  /** The match is in extra time. */
+  inExtraTime(): boolean {
+    return this.round > REGULATION_ROUNDS;
   }
 
   draw(side: Side, n = 1): void {
@@ -1139,7 +1153,9 @@ export class Game implements GameApi {
         await this.runTurn(side);
         if (this.over) return;
       }
-      if (this.round === 5) await this.halftime();
+      if (this.round === HALF_ROUNDS) await this.halftime();
+      if (this.round === REGULATION_ROUNDS + EXTRA_HALF_ROUNDS && this.maxRound > REGULATION_ROUNDS)
+        await this.extraTimeBreak();
       if (this.round === this.maxRound) {
         if (this.score.A !== this.score.B) {
           this.finish(this.score.A > this.score.B ? 'A' : 'B', 'final');
@@ -1218,7 +1234,7 @@ export class Game implements GameApi {
   }
 
   async extraTime(): Promise<void> {
-    this.maxRound = 12;
+    this.maxRound = REGULATION_ROUNDS + EXTRA_HALF_ROUNDS * 2;
     this.goldenGoal = true;
     this.phase = 'halftime';
     this.say(t('game.log.extraTime'), null, 'info');
@@ -1226,6 +1242,16 @@ export class Game implements GameApi {
     this.draw('B', 1);
     await this.substitutions(1);
     this.ball = { owner: this.firstSide, zone: 1 };
+    await this.pause(this.delayMs * 2);
+  }
+
+  /** Short break between the two halves of extra time: the other team kicks off. */
+  async extraTimeBreak(): Promise<void> {
+    this.phase = 'halftime';
+    this.say(t('game.log.extraTimeBreak'), null, 'info');
+    this.ball = { owner: other(this.firstSide), zone: 1 };
+    this.carrier = null;
+    this.setPiece = null;
     await this.pause(this.delayMs * 2);
   }
 
@@ -1259,6 +1285,7 @@ export class Game implements GameApi {
     if (this.turnNo !== 1) this.draw(side, 1);
     this.phase = 'planning';
     this.say(t('game.log.turn', { round: this.round, minute: this.minute(), team: S.name }), side, 'turn');
+    if (this.turnGate) await this.turnGate(this);
     await this.ctrl[side].turnPhase(this, side, 'planning');
     if (this.over) return;
     this.phase = 'play';
@@ -1359,6 +1386,7 @@ export class Game implements GameApi {
         : t('game.log.draw', { score }),
       winner,
       'goal',
+      { final: true },
     );
     this.emit();
   }

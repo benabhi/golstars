@@ -1,5 +1,6 @@
 // Turn banner: a slanted panel that sweeps in, text that slides behind it and a gold line.
 // Banners queue up and lock the table while they run.
+import { sfx } from '../audio/audio';
 import { busyFor } from '../state/interaction.svelte';
 import { fxLayer, prefersReducedMotion } from './motion';
 
@@ -11,6 +12,11 @@ export function showTurnBanner(text: string, sub: string, color: string): void {
   chain = chain.then(() => runBanner(text, sub, color));
 }
 
+/** Resolves when every queued banner has finished. */
+export function bannersDone(): Promise<void> {
+  return chain;
+}
+
 export function runBanner(text: string, sub: string, color: string): Promise<void> {
   const b = document.createElement('div');
   b.className = 'turn-banner';
@@ -20,6 +26,7 @@ export function runBanner(text: string, sub: string, color: string): Promise<voi
   (b.querySelector('b') as HTMLElement).textContent = text;
   (b.querySelector('small') as HTMLElement).textContent = sub;
   fxLayer().appendChild(b);
+  sfx.banner();
   const bg = b.querySelector('.banner-bg') as HTMLElement;
   const line = b.querySelector('.banner-line') as HTMLElement;
   const txt = b.querySelector('.banner-text') as HTMLElement;

@@ -8,6 +8,7 @@ import './styles/match.css';
 import './styles/panel.css';
 import './styles/hand.css';
 import './styles/dialogs.css';
+import './styles/help.css';
 import './styles/effects.css';
 import './styles/portrait.css';
 
@@ -15,6 +16,7 @@ import { mount } from 'svelte';
 import App from './App.svelte';
 import Peek from './ui/components/Peek.svelte';
 import { getLocale, setLocale, t } from './i18n';
+import { installSound } from './ui/audio/audio';
 import { installDrag } from './ui/interaction/drag';
 import { installHover } from './ui/interaction/hover';
 import { installKeyboard } from './ui/interaction/keyboard';
@@ -31,6 +33,7 @@ mount(Peek, { target: document.getElementById('peek') as HTMLElement });
 installHover();
 installDrag();
 installKeyboard();
+installSound();
 
 window.addEventListener('resize', () => {
   fitScreen();

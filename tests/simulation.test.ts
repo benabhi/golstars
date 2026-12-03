@@ -29,6 +29,9 @@ describe('AI vs AI simulation', () => {
       stats.turns += g.turnNo;
       for (const l of g.log) kinds[l.kind] = (kinds[l.kind] || 0) + 1;
       if (g.mode === 'friendly') expect(['final', 'draw']).toContain(g.result?.how);
+      // 2 halves of 15 rounds; the cup adds 2 halves of 5 rounds of extra time
+      expect(g.maxRound).toBe(g.mode === 'cup' && g.result?.how !== 'final' ? 40 : 30);
+      expect(g.round).toBeLessThanOrEqual(g.maxRound);
     }
     // a match is not a goalless stalemate on average
     expect(stats.goals / MATCHES).toBeGreaterThan(0.5);

@@ -122,3 +122,30 @@
       0 0;
   }
 }
+.sound-btn {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 38px;
+}
+.sound-btn svg {
+  width: 19px;
+  height: 19px;
+}
+.sound-btn .fill {
+  fill: var(--gold);
+}
+.sound-btn .wave,
+.sound-btn .slash {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sound-btn.off .fill {
+  fill: var(--muted);
+}
+.sound-btn.off .slash {
+  stroke: #ff6b75;
+  stroke-width: 2.4;
+}

@@ -7,9 +7,9 @@
   import { view } from '../../state/session.svelte';
   import { pentagon, pentagonHtml, fullTypeLine, nationAndBio } from '../../text';
   import { FIELD_LINES, PITCH_ZONES, lineName, myPlanning } from '../../view/match';
-  import Card from '../cards/Card.svelte';
   import CloseButton from './CloseButton.svelte';
   import Overlay from './Overlay.svelte';
+  import ZoomCard from './ZoomCard.svelte';
 
   let { g, inst }: { g: Game; inst: CardInstance } = $props();
 
@@ -45,7 +45,7 @@
 
 <Overlay>
   <div class="dialog row">
-    <Card cardId={inst.cardId} />
+    <ZoomCard cardId={inst.cardId} />
     <div class="dialog-body">
       <CloseButton />
       <h3>{cardName(inst.cardId)}</h3>

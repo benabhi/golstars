@@ -386,7 +386,8 @@
   padding: 14px;
   max-height: calc(calc(var(--vh) * 100) - 16px);
 }
-:root[data-layout='portrait'] .dialog.row > .card {
+:root[data-layout='portrait'] .dialog.row > .card,
+:root[data-layout='portrait'] .dialog.row > .zoom-wrap .card {
   --cw: 190px;
   --ch: 265px;
 }
@@ -430,4 +431,33 @@
 }
 :root[data-layout='portrait'] .goal-text .goal-sub {
   font-size: 18px;
+}
+
+/* "VS" screen */
+:root[data-layout='portrait'] .versus-row {
+  gap: 6px;
+}
+:root[data-layout='portrait'] .versus-side {
+  padding: 10px 8px 12px;
+}
+:root[data-layout='portrait'] .versus-side .card {
+  --cw: min(130px, calc(var(--vw) * 32));
+}
+:root[data-layout='portrait'] .versus-team {
+  font-size: 22px;
+}
+:root[data-layout='portrait'] .versus-coach {
+  font-size: 13px;
+}
+:root[data-layout='portrait'] .versus-side .styles {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+:root[data-layout='portrait'] .versus-vs span {
+  font-size: 46px;
+}
+:root[data-layout='portrait'] .versus-state,
+:root[data-layout='portrait'] .versus-start {
+  font-size: 14px;
+  padding: 9px 6px;
 }

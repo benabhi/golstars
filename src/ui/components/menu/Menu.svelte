@@ -8,6 +8,7 @@
   import { ui, view } from '../../state/session.svelte';
   import { artUrl, iconUrl } from '../../text';
   import Card from '../cards/Card.svelte';
+  import SoundButtons from '../SoundButtons.svelte';
 
   const MODES: MatchMode[] = ['friendly', 'knockout', 'cup'];
   const FAN = ['leo', 'marco', 'meteorShot', 'ruiz', 'kessler'].filter((id) => CARDS[id]);
@@ -36,7 +37,10 @@
 
 <div class={['menu', entering && 'enter']}>
   {#each sparks as style, i (i)}<i class="spark" {style}></i>{/each}
-  <button class="top-btn" onclick={() => openModal({ kind: 'help' })}>{t('ui.menu.rules')}</button>
+  <div class="menu-top">
+    <SoundButtons />
+    <button class="top-btn" onclick={() => openModal({ kind: 'help' })}>{t('ui.menu.rules')}</button>
+  </div>
   <div class="menu-hero">
     <div class="logo"><img class="logo-icon" src={iconUrl} alt="" />{t('ui.appName')}</div>
     <div class="tagline">{t('ui.tagline')}</div>

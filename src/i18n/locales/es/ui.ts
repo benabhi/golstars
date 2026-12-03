@@ -22,9 +22,27 @@ export const ui = {
     rivalNote: 'El rival usa otro DT, elegido al azar.',
   },
 
+  sound: {
+    musicOn: 'Activar música',
+    musicOff: 'Silenciar música',
+    sfxOn: 'Activar sonidos',
+    sfxOff: 'Silenciar sonidos',
+  },
+
+  versus: {
+    coach: 'DT',
+    start: 'Iniciar partido',
+    ready: '¡Listo!',
+    waiting: 'Esperando…',
+    rivalReady: 'Tu rival está listo. Solo falta que inicies el partido.',
+    waitingRival: 'Esperando a que tu rival esté listo…',
+    kickOff: '¡Arranca el partido!',
+  },
+
   hud: {
-    extraTime: 'Alargue',
     round: 'Ronda {round} de {max}',
+    extraTimeRound: 'Alargue · {round} de {max}',
+    extraTimeShort: 'Alargue',
     quickRules: 'Reglas rápidas',
     menu: 'Menú',
     backToMenu: 'Volver al menú',
@@ -99,7 +117,7 @@ export const ui = {
     yourTurn: 'Tu turno',
     theirTurn: 'Turno rival',
     roundShort: 'Ronda {round} · {clock}',
-    extraTime: 'alargue',
+    extraTime: 'alargue {clock}',
     phases: ['Inicio', 'Robo', 'Pizarra', 'Juego', 'Final'],
     matchOver: 'Final del partido',
     rematch: 'Revancha',
@@ -191,6 +209,7 @@ export const ui = {
 
   modal: {
     close: 'Cerrar',
+    zoom: 'Ver la carta en grande',
     showHint: 'Clic en cualquier lado o Esc para cerrar',
     deckTitle: 'Mazo de {coach}',
     deckText:

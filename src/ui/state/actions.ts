@@ -4,8 +4,11 @@ import { AIController } from '../../game/ai';
 import { COACHES } from '../../game/cards/catalog';
 import { deckFor } from '../../game/cards/decks';
 import { Game } from '../../game/engine';
-import type { ActionType, Line, MatchMode, PitchZone } from '../../game/types';
+import type { ActionType, Line, MatchMode, PitchZone, Side } from '../../game/types';
 import { cardName, t } from '../../i18n';
+import type { LiveStats } from '../components/cards/Card.svelte';
+import { sfx } from '../audio/audio';
+import { bannersDone } from '../fx/banner';
 import { fxLayer } from '../fx/motion';
 import { HumanController } from './human';
 import { schedule, ui, type HandType, type Modal } from './session.svelte';
@@ -36,6 +39,17 @@ export function pickCoach(id: string): void {
   schedule();
 }
 
+/** Waits until the turn banner has been drawn and has finished, so every turn is seen. */
+async function waitForTurnBanner(): Promise<void> {
+  // the banner is queued on the next frame; the timeout keeps a hidden tab moving
+  await new Promise<void>((r) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => r()));
+    setTimeout(r, 120);
+  });
+  await bannersDone();
+}
+
+/** Sets up a match and shows the "VS" screen; the match starts when both sides are ready. */
 export function startGame(): void {
   const human = new HumanController();
   const ai = new AIController({ level: ui.level, think: 520 });
@@ -47,6 +61,7 @@ export function startGame(): void {
     decks: { A: deckFor(ui.coach), B: deckFor(rivalCoach) },
     mode: ui.mode,
     delay: 700,
+    turnGate: waitForTurnBanner,
   });
   ui.g = g;
   ui.human = human;
@@ -62,11 +77,31 @@ export function startGame(): void {
   fxLayer().innerHTML = '';
   g.on(schedule);
   window.scrollTo(0, 0);
-  void g.start().then(schedule);
+  // the computer is always ready; a human opponent would confirm from their side
+  ui.versus = { coaches: { A: ui.coach, B: rivalCoach }, ready: { A: false, B: true } };
+  schedule();
+}
+
+/** A side is ready on the "VS" screen. When both are, the match starts. */
+export function setReady(side: Side): void {
+  const v = ui.versus;
+  const g = ui.g;
+  if (!v || !g) return;
+  v.ready[side] = true;
+  schedule();
+  if (!v.ready.A || !v.ready.B) return;
+  sfx.kickOff();
+  setTimeout(() => {
+    if (ui.g !== g) return;
+    ui.versus = null;
+    schedule();
+    void g.start().then(schedule);
+  }, 450);
 }
 
 export function goToMenu(): void {
   ui.menuShown = false;
+  ui.versus = null;
   ui.screen = 'menu';
   ui.g = null;
   ui.modal = null;
@@ -80,9 +115,14 @@ export function openModal(m: Modal): void {
   ui.modal = m;
   schedule();
 }
+/** Closes the open dialog. The big card view goes back to the dialog it came from. */
 export function closeModal(): void {
-  ui.modal = null;
+  ui.modal = ui.modal?.kind === 'show' ? (ui.modal.back ?? null) : null;
   schedule();
+}
+/** Shows a card big, on its own (magnifier). */
+export function zoomCard(id: string, live: LiveStats | null = null): void {
+  openModal({ kind: 'show', id, live, back: ui.modal });
 }
 
 // ------------------------------------------------------------ hand

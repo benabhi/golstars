@@ -114,7 +114,8 @@ export class AIController implements Controller {
       if (kind === 'instantWarmUp' && g.ball.owner === side && fresh.length >= 2) g.useCoach(side);
       if (kind === 'defensiveWall' && g.round >= 4 && oppAttackers >= 2 && g.lineUnits(side, 'DEF').length >= 1)
         g.useCoach(side);
-      if (coach.ok && kind === 'defensiveWall' && g.round >= 9 && g.lineUnits(side, 'DEF').length) g.useCoach(side);
+      if (coach.ok && kind === 'defensiveWall' && g.round >= g.maxRound - 1 && g.lineUnits(side, 'DEF').length)
+        g.useCoach(side);
       await this.wait(g);
     }
   }

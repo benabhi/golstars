@@ -21,7 +21,9 @@
   position: relative;
   z-index: 1;
 }
-.menu .top-btn {
+.menu-top {
+  display: flex;
+  gap: 8px;
   position: absolute;
   right: 16px;
   top: 16px;

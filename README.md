@@ -43,9 +43,10 @@ src/
   ui/
     state/              UI state, actions, human controller, input lock
     view/               pure helpers that turn engine state into what is shown
-    components/         Svelte components (cards, menu, match, dialogs)
+    components/         Svelte components (cards, menu, match, dialogs, help)
     interaction/        drag and drop, hover preview and tooltips, keyboard
     fx/                 animations: FLIP card flights, reveals, turn banner, goal
+    audio/              music and sound effects, synthesized with Web Audio (no files)
     layout.ts           screen fitting: desktop, landscape and portrait layouts
   styles/               global CSS split by area (tokens, cards, match, hand...)
   App.svelte, main.ts

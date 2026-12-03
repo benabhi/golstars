@@ -6,9 +6,9 @@
   import { ui, view } from '../../state/session.svelte';
   import { nationAndBio, pentagonHtml, statLabel, statRows } from '../../text';
   import { FIELD_LINES, lineName, liveStats } from '../../view/match';
-  import Card from '../cards/Card.svelte';
   import CloseButton from './CloseButton.svelte';
   import Overlay from './Overlay.svelte';
+  import ZoomCard from './ZoomCard.svelte';
 
   let { g, uid }: { g: Game; uid: number } = $props();
 
@@ -55,7 +55,7 @@
 {#if s}
   <Overlay>
     <div class="dialog row">
-      <Card cardId={s.u.cardId} live={s.live} />
+      <ZoomCard cardId={s.u.cardId} live={s.live} />
       <div class="dialog-body">
         <CloseButton />
         <h3>{cardName(s.u.cardId)}</h3>
