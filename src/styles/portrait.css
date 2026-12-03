@@ -1,0 +1,433 @@
+/* ---------------------------------------------------------------------------
+   Portrait layout (phones and tablets held upright).
+   Applies only when the layout script sets <html data-layout="portrait">, so the
+   desktop design is untouched. Everything stacks in one column:
+     top bar · rival mat · pitch · your mat · turn panel · hand
+   The play-by-play moves to a dialog ("Relato" button in the top bar).
+   --------------------------------------------------------------------------- */
+
+:root[data-layout='portrait'] {
+  --uh: clamp(54px, calc(var(--vh) * 7.4), 92px);
+  --mh: 42px;
+  --hand-row: clamp(96px, calc(var(--vh) * 12), 150px);
+}
+
+/* ---------- menu: one scrolling column ---------- */
+:root[data-layout='portrait'] .menu {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 18px;
+  padding: 56px 16px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root[data-layout='portrait'] .menu .fan {
+  --fcw: clamp(72px, calc(var(--vw) * 21), 170px);
+}
+:root[data-layout='portrait'] .menu-panel {
+  max-height: none;
+  padding: 18px 16px;
+  gap: 10px;
+}
+:root[data-layout='portrait'] .menu-panel > * {
+  flex-shrink: 0;
+}
+:root[data-layout='portrait'] .segmented button {
+  padding: 9px 4px;
+}
+:root[data-layout='portrait'] .menu .logo {
+  font-size: clamp(54px, calc(var(--vw) * 15), 110px);
+}
+
+/* ---------- match grid ---------- */
+:root[data-layout='portrait'] .game {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto calc(var(--hand-row) + 54px);
+  gap: 6px;
+  padding: 6px 6px 0;
+}
+:root[data-layout='portrait'] .hud {
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+:root[data-layout='portrait'] .mat.opp {
+  grid-row: 2;
+}
+:root[data-layout='portrait'] .board {
+  grid-row: 3;
+}
+:root[data-layout='portrait'] .mat.me {
+  grid-row: 4;
+}
+:root[data-layout='portrait'] .side {
+  grid-column: 1;
+  grid-row: 5;
+  margin-bottom: 0;
+  max-height: calc(var(--vh) * 27);
+}
+
+/* ---------- top bar ---------- */
+:root[data-layout='portrait'] .brand {
+  display: none;
+}
+:root[data-layout='portrait'] .scorebug {
+  height: 40px;
+}
+:root[data-layout='portrait'] .scorebug .team {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 13px;
+  gap: 6px;
+}
+:root[data-layout='portrait'] .scorebug .score {
+  width: 38px;
+  font-size: 28px;
+}
+:root[data-layout='portrait'] .scorebug .clock {
+  min-width: 74px;
+  padding: 0 8px;
+}
+:root[data-layout='portrait'] .hud-right {
+  justify-content: space-between;
+  gap: 6px;
+}
+:root[data-layout='portrait'] .cond-slot {
+  height: 32px;
+}
+:root[data-layout='portrait'] .cond-slot .icon {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+}
+:root[data-layout='portrait'] .cond-slot b {
+  max-width: 76px;
+  font-size: 11.5px;
+}
+:root[data-layout='portrait'] .top-btn.log-button {
+  display: inline-block;
+}
+:root[data-layout='portrait'] .top-buttons .top-btn {
+  padding: 6px 10px;
+}
+
+/* ---------- mats ---------- */
+:root[data-layout='portrait'] .mat {
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 12px;
+}
+:root[data-layout='portrait'] .who {
+  gap: 6px;
+}
+:root[data-layout='portrait'] .crest.xl {
+  width: 28px;
+  height: 32px;
+  font-size: 15px;
+}
+:root[data-layout='portrait'] .who .name {
+  font-size: 14px;
+}
+:root[data-layout='portrait'] .turn-flag {
+  margin-left: 4px;
+  padding: 2px 5px 1px;
+  font-size: 9px;
+}
+:root[data-layout='portrait'] .gems {
+  gap: 1px;
+  margin-top: 3px;
+}
+:root[data-layout='portrait'] .pent.gem {
+  width: 11px;
+  height: 10.5px;
+}
+:root[data-layout='portrait'] .gems .count {
+  font-size: 14px;
+  margin-left: 3px;
+}
+:root[data-layout='portrait'] .zone > small {
+  font-size: 8px;
+  letter-spacing: 0.5px;
+}
+:root[data-layout='portrait'] .zone .row {
+  gap: 3px;
+}
+:root[data-layout='portrait'] .mini .name {
+  display: none;
+}
+:root[data-layout='portrait'] .tactics-zone > small,
+:root[data-layout='portrait'] .coach-zone > small {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root[data-layout='portrait'] .pile .count {
+  min-width: 17px;
+  height: 17px;
+  font-size: 12px;
+  right: -5px;
+  bottom: -5px;
+}
+:root[data-layout='portrait'] .slot {
+  font-size: 7px;
+}
+:root[data-layout='portrait'] .opp-hand {
+  padding: 0 4px;
+}
+:root[data-layout='portrait'] .opp-hand .card-back {
+  margin-left: -26px;
+}
+:root[data-layout='portrait'] .opp-hand .card-back:first-child {
+  margin-left: 0;
+}
+
+/* ---------- pitch ---------- */
+:root[data-layout='portrait'] .rail {
+  display: none;
+}
+:root[data-layout='portrait'] .pitch {
+  border-radius: 12px;
+}
+:root[data-layout='portrait'] .column.goal {
+  flex: 0 0 calc(var(--uw) + 10px);
+}
+:root[data-layout='portrait'] .half {
+  gap: 4px;
+  padding: 16px 3px;
+}
+:root[data-layout='portrait'] .tag {
+  left: 4px;
+  font-size: 8.5px;
+  letter-spacing: 0.5px;
+  padding: 1px 4px;
+}
+:root[data-layout='portrait'] .column.goal .tag {
+  left: 50%;
+}
+:root[data-layout='portrait'] .marking.box-left,
+:root[data-layout='portrait'] .marking.box-right {
+  width: calc(var(--uw) + 22px);
+}
+:root[data-layout='portrait'] .marking.six-left,
+:root[data-layout='portrait'] .marking.six-right {
+  width: 20px;
+}
+:root[data-layout='portrait'] .marking.circle {
+  width: 64px;
+  height: 64px;
+}
+:root[data-layout='portrait'] .empty-line {
+  font-size: 8.5px;
+  padding: 2px;
+}
+:root[data-layout='portrait'] .unit {
+  border-width: 2px;
+  border-radius: 6px;
+}
+:root[data-layout='portrait'] .unit .name {
+  bottom: 13px;
+  font-size: 8.5px;
+  padding: 6px 1px 1px;
+}
+:root[data-layout='portrait'] .unit .stats-bar {
+  height: 13px;
+  font-size: 7.5px;
+}
+:root[data-layout='portrait'] .unit .stats-bar b {
+  font-size: 10px;
+}
+:root[data-layout='portrait'] .unit .unit-flag {
+  width: 12px;
+  height: 8px;
+  left: 2px;
+  top: 2px;
+}
+:root[data-layout='portrait'] .unit .unit-number {
+  font-size: 12px;
+  right: 2px;
+  top: 2px;
+}
+:root[data-layout='portrait'] .unit .badges {
+  top: 12px;
+}
+:root[data-layout='portrait'] .unit .chip {
+  font-size: 8px;
+  padding: 0 3px;
+}
+:root[data-layout='portrait'] .ball {
+  width: 22px;
+  height: 22px;
+}
+:root[data-layout='portrait'] .half > .ball,
+:root[data-layout='portrait'] .column.goal > .ball {
+  right: 3px;
+  margin-top: -11px;
+}
+:root[data-layout='portrait'] .unit > .ball {
+  width: 18px;
+  height: 18px;
+  right: -7px;
+  bottom: -6px;
+}
+:root[data-layout='portrait'] .terrain-tag {
+  font-size: 9px;
+  padding: 1px 5px;
+}
+:root[data-layout='portrait'] .duel-overlay {
+  gap: 8px;
+  padding: 8px 10px;
+  max-width: calc(100% - 12px);
+}
+:root[data-layout='portrait'] .duel-overlay .portrait {
+  width: 32px;
+  height: 32px;
+  border-width: 2px;
+}
+:root[data-layout='portrait'] .duel-overlay .name {
+  font-size: 12px;
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root[data-layout='portrait'] .duel-overlay .mods {
+  max-width: 92px;
+  font-size: 9.5px;
+}
+
+/* ---------- turn panel (the play-by-play opens from the top bar) ---------- */
+:root[data-layout='portrait'] .side .top {
+  padding: 8px 10px 0;
+}
+:root[data-layout='portrait'] .side .top.mine .turn-label,
+:root[data-layout='portrait'] .side .top.theirs .turn-label {
+  margin: -8px -10px 6px;
+  padding: 6px 10px;
+  font-size: 22px;
+}
+:root[data-layout='portrait'] .turn-label {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+:root[data-layout='portrait'] .phase {
+  margin-bottom: 6px;
+}
+:root[data-layout='portrait'] .phase span {
+  font-size: 9.5px;
+  padding: 3px 0;
+}
+:root[data-layout='portrait'] .side .body {
+  padding: 0 10px 8px;
+}
+:root[data-layout='portrait'] .coach-tip {
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+:root[data-layout='portrait'] .coach-tip img {
+  width: 30px;
+  height: 30px;
+}
+:root[data-layout='portrait'] .side .btn-big {
+  margin-top: 8px;
+  padding: 9px;
+  font-size: 15px;
+}
+:root[data-layout='portrait'] .log-wrap {
+  display: none;
+}
+
+/* ---------- hand ---------- */
+:root[data-layout='portrait'] .hand {
+  left: 0;
+  right: 0;
+}
+:root[data-layout='portrait'] .hand-bar {
+  left: 6px;
+  right: 6px;
+  bottom: calc(var(--hand-row) + 28px);
+  width: auto;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+:root[data-layout='portrait'] .hand-filter {
+  justify-content: center;
+  padding: 0 3px;
+  font-size: 11px;
+}
+:root[data-layout='portrait'] .hand-filter kbd {
+  display: none;
+}
+:root[data-layout='portrait'] .hand-filter span {
+  flex: none;
+}
+:root[data-layout='portrait'] .hand-filter.sort {
+  grid-column: auto;
+}
+:root[data-layout='portrait'] .hand-filter.sort span {
+  font-size: 0;
+}
+:root[data-layout='portrait'] .hand-filter.sort span::before {
+  content: '⇅';
+  font-size: 14px;
+}
+
+/* ---------- toast, dialogs and effects ---------- */
+:root[data-layout='portrait'] .toast {
+  left: 50%;
+  top: 96px;
+  max-width: calc(var(--vw) * 94);
+  font-size: 13px;
+}
+:root[data-layout='portrait'] .overlay {
+  padding: 8px;
+}
+:root[data-layout='portrait'] .dialog {
+  padding: 14px;
+  max-height: calc(calc(var(--vh) * 100) - 16px);
+}
+:root[data-layout='portrait'] .dialog.row > .card {
+  --cw: 190px;
+  --ch: 265px;
+}
+:root[data-layout='portrait'] .card-grid .card,
+:root[data-layout='portrait'] .card-grid.hand-grid .card,
+:root[data-layout='portrait'] .sub-grid .sub .card {
+  --cw: 118px;
+  --ch: 165px;
+}
+:root[data-layout='portrait'] .deck-grid .card {
+  --cw: 112px;
+}
+:root[data-layout='portrait'] .quick-list {
+  justify-content: flex-start;
+}
+:root[data-layout='portrait'] .quick-list .card {
+  --cw: 150px;
+  --ch: 210px;
+  flex: none;
+}
+:root[data-layout='portrait'] .button-row {
+  flex-direction: column;
+  gap: 0;
+}
+:root[data-layout='portrait'] .show-card .card {
+  --cw: min(420px, calc(var(--vw) * 86), calc(var(--vh) * 62));
+}
+:root[data-layout='portrait'] .turn-banner {
+  height: 72px;
+}
+:root[data-layout='portrait'] .turn-banner b {
+  font-size: 44px;
+  letter-spacing: 2px;
+}
+:root[data-layout='portrait'] .turn-banner small {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+:root[data-layout='portrait'] .turn-banner .banner-text {
+  gap: 10px;
+}
+:root[data-layout='portrait'] .goal-text .goal-sub {
+  font-size: 18px;
+}

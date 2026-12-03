@@ -280,8 +280,4 @@ export const ui = {
   },
 
   peek: { statsNow: 'Stats de ahora' },
-
-  orientation: {
-    rotate: 'Girá el teléfono para jugar más cómodo',
-  },
 };
