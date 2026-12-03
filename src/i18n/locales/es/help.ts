@@ -106,7 +106,7 @@ export const help = {
         {
           icon: 'cross',
           title: 'Lesión',
-          text: 'Un lesionado va a tu Banco. La Jugada rápida Recuperación lo devuelve a tu mano.',
+          text: 'Un lesionado va a tu Banco. La Jugada rápida Recuperación devuelve un jugador del Banco a tu mano.',
         },
       ],
     },

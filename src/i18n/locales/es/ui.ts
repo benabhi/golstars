@@ -218,7 +218,7 @@ export const ui = {
     pileTexts: {
       deck: 'Cartas boca abajo que quedan por robar.',
       bench:
-        'La pila de descarte: Técnicas y Jugadas rápidas usadas, tácticas reemplazadas, condiciones anteriores, equipamiento de jugadores que salieron y jugadores lesionados (Recuperación los devuelve a tu mano).',
+        'La pila de descarte: Técnicas y Jugadas rápidas usadas, tácticas reemplazadas, condiciones anteriores, equipamiento de jugadores que salieron y jugadores lesionados (Recuperación devuelve un jugador a tu mano).',
       sentOff: 'Jugadores expulsados: quedan fuera del partido.',
     },
     pileEmpty: 'Todavía está vacío.',

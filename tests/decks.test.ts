@@ -21,7 +21,7 @@ describe('card catalog', () => {
 
   it('keeps the printed collector numbers', () => {
     expect(CARD_NUMBER.leo).toBe('001');
-    expect(CARD_NUMBER.meteorShot).toBe('018');
-    expect(CARD_NUMBER.castro).toBe('047');
+    expect(CARD_NUMBER.meteorShot).toBe('019');
+    expect(CARD_NUMBER.castro).toBe('048');
   });
 });

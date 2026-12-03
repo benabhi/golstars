@@ -188,7 +188,7 @@ export class AIController implements Controller {
       // useful abilities before acting
       for (const { unit, ability } of g.usableAbilities(side)) {
         if (g.ball.owner !== side) break;
-        if (ability.id === 'bicycleKick' && g.ball.zone >= 2 && unit.line === 'ATT' && !unit.exhausted)
+        if (ability.id === 'bicycleKick' && g.ball.zone === 3 && unit.line === 'ATT' && !unit.exhausted)
           g.useAbility(side, unit.uid, ability.id);
         if (
           ability.id === 'throughBall' &&

@@ -15,13 +15,18 @@ export const cards: Record<string, CardText> = {
   leo: {
     name: 'Leo Brasa',
     flavor: 'Cuando la pelota quema, él la quiere más.',
-    abilities: { bicycleKick: { name: 'Chilena de Fuego', text: 'Este turno, el próximo Tiro de Leo suma +3.' } },
+    abilities: {
+      bicycleKick: { name: 'Chilena de Fuego', text: 'El próximo Tiro desde el Área de Leo en este turno suma +2.' },
+    },
   },
   marco: {
     name: 'Marco Vidal',
     flavor: 'Ve el pase antes de que exista.',
     abilities: {
-      throughBall: { name: 'Pase Filtrado', text: 'Este turno, el próximo Pase de Marco avanza dos zonas.' },
+      throughBall: {
+        name: 'Pase Filtrado',
+        text: 'Marco hace un Pase desde el Medio o desde tu Defensa. Si gana, la pelota avanza dos zonas.',
+      },
     },
   },
   ruiz: { name: '“Gato” Ruiz', flavor: 'Vuela de palo a palo sin mirar.' },
@@ -29,7 +34,6 @@ export const cards: Record<string, CardText> = {
   ortega: { name: 'Diego Ortega', flavor: 'Por acá no pasa nadie.' },
   kessler: { name: 'Lucas Kessler', flavor: 'Gana todas por arriba.' },
   sosa: { name: 'Bruno Sosa', flavor: 'Sin lujos, sin errores.' },
-  diaz: { name: 'Tomás Díaz', flavor: 'Corre por dos.' },
   rios: { name: 'Mateo Ríos', flavor: 'Ordena al equipo con la mirada.' },
   ferran: { name: 'Nico Ferrán', flavor: 'Cuando lo ves, ya pasó.' },
   torres: { name: 'Iván Torres', flavor: 'Su mejor pie es la cabeza.' },
@@ -37,8 +41,13 @@ export const cards: Record<string, CardText> = {
   lima: { name: 'Héctor Lima', flavor: 'Sale jugando aunque lo presionen tres.' },
   rocha: { name: 'Kevin Rocha', flavor: 'Primero corre, después piensa. Y le sale bien.' },
   prado: { name: 'Álex Prado', flavor: 'Lateral de ida y vuelta, sin escalas.' },
-  pereyra: { name: 'Mauro Pereyra', flavor: 'Área chica, pelota adentro.' },
-  ibarra: { name: 'Pablo Ibarra', flavor: 'Debutó con gol. Quiere más.' },
+  correa: { name: 'Matías Correa', flavor: 'Llega, patea y vuelve a llegar.' },
+  matos: { name: 'Rui Matos', flavor: 'Lateral que sale tocando.' },
+  robledo: { name: 'Iván Robledo', flavor: 'Entra en el minuto setenta y cambia el partido.' },
+  saavedra: {
+    name: 'Joaquín Saavedra',
+    flavor: 'No corre mucho. No le hace falta: siempre está donde cae la pelota.',
+  },
 
   // ------------------------------- techniques
   meteorShot: {
@@ -70,7 +79,7 @@ export const cards: Record<string, CardText> = {
   },
   slideTackle: {
     name: 'Barrida',
-    text: 'Jugala en un duelo en el que defiendas con un jugador: +2 DEF. Si igual perdés el duelo, tu jugador recibe amarilla.',
+    text: 'Jugala cuando defiendas un duelo con un jugador de campo: +2. Si igual perdés el duelo, tu jugador recibe una amarilla.',
     flavor: 'Al piso, con todo.',
   },
   interception: {
@@ -85,7 +94,7 @@ export const cards: Record<string, CardText> = {
   },
   impossibleSave: {
     name: 'Estirada Imposible',
-    text: 'Arquero. Jugala cuando tu arquero defienda un Tiro o un cabezazo: +3 ATJ.',
+    text: 'Arquero. Jugala cuando tu arquero defienda un Tiro, un cabezazo o un penal: +3 ATJ.',
     flavor: 'Imposible no es una palabra que conozca.',
   },
   offsideTrap: {
@@ -105,7 +114,7 @@ export const cards: Record<string, CardText> = {
   },
   clearance: {
     name: 'Despeje',
-    text: 'Jugala cuando defiendas un Centro o un Pelotazo: +2.',
+    text: 'Jugala cuando defiendas el duelo aéreo de un Centro o un Pelotazo: +2.',
     flavor: 'Lejos, a la tribuna si hace falta.',
   },
 
@@ -120,10 +129,10 @@ export const cards: Record<string, CardText> = {
     text: 'Si tenés 3 o más jugadores del mismo país en cancha, esos jugadores tienen +1 en todos sus stats.',
     flavor: 'Once camisetas, una sola bandera.',
   },
-  highPress: {
-    name: 'Presión Alta',
-    text: 'Podés hacer una Presión extra por turno.',
-    flavor: '¡Arriba! ¡Que no salgan!',
+  highBlock: {
+    name: 'Bloque Alto',
+    text: 'Si al empezar tu fase de Juego la pelota está en la Defensa rival, podés hacer una Presión extra en este turno.',
+    flavor: 'Defender empieza en el área de enfrente.',
   },
   shortPassing: {
     name: 'Toque y Toque',
@@ -161,7 +170,7 @@ export const cards: Record<string, CardText> = {
   },
   captainArmband: {
     name: 'Banda de Capitán',
-    text: 'El jugador equipado tiene Capitán. Solo podés tener una Banda de Capitán en cancha.',
+    text: 'El jugador equipado tiene Capitán. Solo puede haber una Banda de Capitán en la cancha, contando los dos equipos.',
     flavor: 'El brazalete pesa más que la camiseta.',
   },
   shinGuards: {
@@ -178,12 +187,12 @@ export const cards: Record<string, CardText> = {
   // ------------------------------- injuries
   collision: {
     name: 'Choque',
-    text: 'Jugala cuando defiendas con un jugador un Regate o un duelo aéreo: +1. Si ganás el duelo, el atacante se lesiona y va al Banco de su dueño.',
+    text: 'Jugala cuando defiendas con un jugador de campo un Regate o un duelo aéreo: +1. Si ganás el duelo, el atacante se lesiona y va al Banco de su dueño.',
     flavor: 'Nadie quería que pasara. Pero pasó.',
   },
   recovery: {
     name: 'Recuperación',
-    text: 'Jugala en tu Pizarra: devolvé a tu mano un jugador lesionado de tu Banco.',
+    text: 'Jugala en tu Pizarra: devolvé a tu mano una carta de jugador de tu Banco.',
     flavor: 'Kinesiología, hielo y ganas de volver.',
   },
 
@@ -216,4 +225,5 @@ export const nations: Record<string, string> = {
   GER: 'Alemania',
   CHI: 'Chile',
   MEX: 'México',
+  POR: 'Portugal',
 };

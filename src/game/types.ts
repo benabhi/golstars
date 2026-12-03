@@ -99,6 +99,8 @@ export interface SideState {
   momentum: number;
   bonus: number;
   pressUsed: number;
+  /** Presses allowed this turn (1 plus tactics), set when the Play phase starts. */
+  pressLimit: number;
   restUsed: boolean;
   coach: string | null;
   coachUsed: boolean;
@@ -225,6 +227,7 @@ export interface MatchResult {
  */
 export interface GameApi {
   terrainZone: PitchZone | null;
+  ball: Ball;
   sides: Record<Side, SideState>;
   card(x: string | CardInstance): CardDef;
   allUnits(side: Side): Unit[];
@@ -233,7 +236,8 @@ export interface GameApi {
   passReceiver(d: Duel): Unit | null;
   zoneOf(u: Unit | null): PitchZone | null;
   draw(side: Side, n?: number): void;
-  recoverInjured(side: Side): void;
+  /** Returns the most expensive player card of the bench to the hand. */
+  recoverPlayer(side: Side): void;
 }
 
 // ---------------------------------------------------------------- card definitions
@@ -332,7 +336,8 @@ export interface QuickCard extends CardBase {
 
 export interface TacticCard extends CardBase {
   type: 'tactic';
-  tactic?: { extraPress?: number };
+  /** extraPress: extra Presses this turn, checked when the Play phase starts. */
+  tactic?: { extraPress?: (g: GameApi, side: Side) => number };
 }
 
 export interface ConditionCard extends CardBase {

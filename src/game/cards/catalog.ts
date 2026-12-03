@@ -83,7 +83,9 @@ const DEFINITIONS = {
       },
     ],
     statMod: ({ unit, self, stat, duel }) =>
-      unit === self && stat === 'shot' && self?.flags.bicycleKick && duel && duel.kind === 'shot' ? 3 : 0,
+      unit === self && stat === 'shot' && self?.flags.bicycleKick && duel && duel.kind === 'shot' && duel.zone === 3
+        ? 2
+        : 0,
   }),
   marco: player({
     nation: 'CHI',
@@ -94,14 +96,14 @@ const DEFINITIONS = {
     position: 'MF',
     art: 'midfielder',
     artPos: '45% 20%',
-    stats: { shot: 2, pass: 5, dribble: 3, defense: 2, aerial: 2 },
+    stats: { shot: 1, pass: 5, dribble: 3, defense: 2, aerial: 2 },
     keywords: ['vision'],
     abilities: [
       {
         id: 'throughBall',
         cost: 1,
         pass: true,
-        canUse: (_g, u) => !u.flags.throughBall,
+        canUse: (g, u) => !u.flags.throughBall && g.ball.owner === u.owner && g.ball.zone <= 1,
         use: (_g, u) => {
           u.flags.throughBall = true;
         },
@@ -117,7 +119,7 @@ const DEFINITIONS = {
     position: 'GK',
     art: 'goalkeeper',
     artPos: '55% 30%',
-    stats: { shot: 1, pass: 2, dribble: 1, defense: 2, aerial: 4, save: 5 },
+    stats: { shot: 1, pass: 2, dribble: 1, defense: 2, aerial: 4, save: 4 },
     keywords: ['reflexes'],
   }),
   benitez: player({
@@ -140,7 +142,7 @@ const DEFINITIONS = {
     position: 'DF',
     art: 'slide-tackle',
     artPos: '28% 45%',
-    stats: { shot: 1, pass: 2, dribble: 1, defense: 5, aerial: 4 },
+    stats: { shot: 1, pass: 3, dribble: 1, defense: 4, aerial: 4 },
     keywords: ['wall'],
   }),
   kessler: player({
@@ -152,7 +154,7 @@ const DEFINITIONS = {
     position: 'DF',
     art: 'header',
     artPos: '72% 25%',
-    stats: { shot: 2, pass: 3, dribble: 1, defense: 5, aerial: 5 },
+    stats: { shot: 2, pass: 3, dribble: 1, defense: 6, aerial: 5 },
     keywords: ['tower'],
   }),
   sosa: player({
@@ -161,21 +163,10 @@ const DEFINITIONS = {
     style: 'neutral',
     cost: 2,
     rarity: 'bronze',
-    position: 'DF',
-    art: 'slide-tackle',
+    position: 'FW',
+    art: 'header',
     artPos: '40% 60%',
-    stats: { shot: 1, pass: 2, dribble: 1, defense: 4, aerial: 3 },
-  }),
-  diaz: player({
-    nation: 'MEX',
-    bio: { number: 16, foot: 'both', heightCm: 174, weightKg: 70 },
-    style: 'neutral',
-    cost: 2,
-    rarity: 'bronze',
-    position: 'MF',
-    art: 'midfielder',
-    artPos: '8% 55%',
-    stats: { shot: 2, pass: 3, dribble: 2, defense: 3, aerial: 2 },
+    stats: { shot: 4, pass: 2, dribble: 1, defense: 1, aerial: 4 },
   }),
   rios: player({
     nation: 'ARG',
@@ -186,7 +177,7 @@ const DEFINITIONS = {
     position: 'MF',
     art: 'midfielder',
     artPos: '50% 10%',
-    stats: { shot: 3, pass: 4, dribble: 4, defense: 3, aerial: 3 },
+    stats: { shot: 3, pass: 4, dribble: 4, defense: 3, aerial: 2 },
     keywords: ['captain'],
   }),
   ferran: player({
@@ -198,7 +189,7 @@ const DEFINITIONS = {
     position: 'FW',
     art: 'striker',
     artPos: '20% 62%',
-    stats: { shot: 3, pass: 3, dribble: 4, defense: 1, aerial: 2 },
+    stats: { shot: 4, pass: 2, dribble: 4, defense: 1, aerial: 1 },
     keywords: ['speedy'],
   }),
   torres: player({
@@ -210,7 +201,7 @@ const DEFINITIONS = {
     position: 'FW',
     art: 'header',
     artPos: '30% 25%',
-    stats: { shot: 4, pass: 2, dribble: 2, defense: 1, aerial: 5 },
+    stats: { shot: 4, pass: 3, dribble: 2, defense: 3, aerial: 4 },
     keywords: ['targetMan'],
   }),
   acosta: player({
@@ -222,7 +213,7 @@ const DEFINITIONS = {
     position: 'MF',
     art: 'duel',
     artPos: '30% 30%',
-    stats: { shot: 4, pass: 3, dribble: 4, defense: 2, aerial: 2 },
+    stats: { shot: 3, pass: 3, dribble: 4, defense: 3, aerial: 2 },
   }),
   lima: player({
     nation: 'BRA',
@@ -245,7 +236,7 @@ const DEFINITIONS = {
     position: 'MF',
     art: 'huddle',
     artPos: '30% 40%',
-    stats: { shot: 2, pass: 3, dribble: 4, defense: 2, aerial: 1 },
+    stats: { shot: 2, pass: 3, dribble: 4, defense: 1, aerial: 1 },
     keywords: ['speedy'],
   }),
   prado: player({
@@ -257,30 +248,53 @@ const DEFINITIONS = {
     position: 'DF',
     art: 'slide-tackle',
     artPos: '65% 70%',
-    stats: { shot: 1, pass: 3, dribble: 3, defense: 3, aerial: 2 },
+    stats: { shot: 1, pass: 3, dribble: 3, defense: 2, aerial: 2 },
     keywords: ['speedy'],
   }),
-  pereyra: player({
-    nation: 'ARG',
-    bio: { number: 19, foot: 'right', heightCm: 181, weightKg: 79 },
-    style: 'neutral',
+  correa: player({
+    nation: 'URU',
+    bio: { number: 18, foot: 'right', heightCm: 178, weightKg: 75 },
+    style: 'offensive',
     cost: 2,
     rarity: 'bronze',
-    position: 'FW',
-    art: 'header',
-    artPos: '10% 60%',
-    stats: { shot: 4, pass: 2, dribble: 2, defense: 1, aerial: 3 },
+    position: 'MF',
+    art: 'midfielder',
+    artPos: '8% 55%',
+    stats: { shot: 2, pass: 3, dribble: 3, defense: 2, aerial: 2 },
   }),
-  ibarra: player({
+  matos: player({
+    nation: 'POR',
+    bio: { number: 2, foot: 'right', heightCm: 178, weightKg: 73 },
+    style: 'technical',
+    cost: 2,
+    rarity: 'bronze',
+    position: 'DF',
+    art: 'slide-tackle',
+    artPos: '40% 60%',
+    stats: { shot: 1, pass: 3, dribble: 2, defense: 4, aerial: 2 },
+  }),
+  robledo: player({
+    nation: 'MEX',
+    bio: { number: 19, foot: 'right', age: 'youth', heightCm: 170, weightKg: 65 },
+    style: 'fast',
+    cost: 2,
+    rarity: 'bronze',
+    position: 'DF',
+    art: 'duel',
+    artPos: '60% 65%',
+    stats: { shot: 1, pass: 2, dribble: 3, defense: 4, aerial: 1 },
+    keywords: ['speedy'],
+  }),
+  saavedra: player({
     nation: 'CHI',
-    bio: { number: 20, foot: 'right', age: 'youth', heightCm: 173, weightKg: 67 },
-    style: 'neutral',
-    cost: 1,
+    bio: { number: 11, foot: 'right', heightCm: 179, weightKg: 74 },
+    style: 'technical',
+    cost: 2,
     rarity: 'bronze',
     position: 'FW',
     art: 'striker',
     artPos: '90% 75%',
-    stats: { shot: 3, pass: 2, dribble: 2, defense: 1, aerial: 2 },
+    stats: { shot: 5, pass: 2, dribble: 2, defense: 2, aerial: 2 },
   }),
 
   // ------------------------------------------------------------- techniques
@@ -372,7 +386,7 @@ const DEFINITIONS = {
     quick: {
       subtype: 'defense',
       role: 'defense',
-      canPlay: (_g, d) => !!d.defender && d.defStat === 'defense',
+      canPlay: (_g, d) => !!d.defender && d.defender.line !== 'GK' && d.defStat === 'defense',
       apply: (_g, d) => {
         d.defMods.push(cardMod(2, 'slideTackle'));
         d.yellowIfLose = true;
@@ -424,7 +438,7 @@ const DEFINITIONS = {
     quick: {
       subtype: 'goalkeeper',
       role: 'defense',
-      canPlay: (_g, d) => ['shot', 'header'].includes(d.kind) && !!d.defender,
+      canPlay: (_g, d) => ['shot', 'header', 'penalty'].includes(d.kind) && !!d.defender,
       apply: (_g, d) => d.defMods.push(cardMod(3, 'impossibleSave')),
     },
   } satisfies Draft<QuickCard>,
@@ -520,14 +534,15 @@ const DEFINITIONS = {
       return nation && g.allUnits(owner).filter((u) => g.card(u).nation === nation).length >= 3 ? 1 : 0;
     },
   } satisfies Draft<TacticCard>,
-  highPress: {
+  highBlock: {
     type: 'tactic',
-    style: 'offensive',
+    style: 'fast',
     cost: 2,
     rarity: 'silver',
     art: 'coach-montes',
     artPos: '75% 70%',
-    tactic: { extraPress: 1 },
+    // checked when your Play phase starts: is the ball in the rival's Defensa?
+    tactic: { extraPress: (g, side) => (g.ball.owner !== side && g.ball.zone === 0 ? 1 : 0) },
   } satisfies Draft<TacticCard>,
   shortPassing: {
     type: 'tactic',
@@ -640,7 +655,8 @@ const DEFINITIONS = {
       subtype: 'defense',
       role: 'defense',
       injures: true,
-      canPlay: (_g, d) => !!d.defender && !!d.atkUnit && ['dribble', 'aerial'].includes(d.kind),
+      canPlay: (_g, d) =>
+        !!d.defender && d.defender.line !== 'GK' && !!d.atkUnit && ['dribble', 'aerial'].includes(d.kind),
       apply: (_g, d) => {
         d.defMods.push(cardMod(1, 'collision'));
         d.injureIfLose = true;
@@ -656,8 +672,8 @@ const DEFINITIONS = {
     artPos: '20% 30%',
     quick: { subtype: 'planning', role: 'planning', canPlay: () => false, apply: () => {} },
     planning: {
-      canPlay: (g, side) => g.sides[side].bench.some((c) => c.injured),
-      play: (g, side) => g.recoverInjured(side),
+      canPlay: (g, side) => g.sides[side].bench.some((c) => g.card(c).type === 'player'),
+      play: (g, side) => g.recoverPlayer(side),
     },
   } satisfies Draft<QuickCard>,
 
@@ -683,8 +699,8 @@ const DEFINITIONS = {
       marco: 2,
       rios: 2,
       lima: 2,
-      sosa: 2,
-      diaz: 2,
+      matos: 2,
+      correa: 2,
       benitez: 2,
       meteorShot: 3,
       silkPass: 2,
@@ -693,7 +709,7 @@ const DEFINITIONS = {
       clearance: 2,
       collision: 2,
       recovery: 1,
-      highPress: 1,
+      shortPassing: 1,
       nationalTeam: 1,
       packedStadium: 1,
       heavyRain: 1,
@@ -720,7 +736,7 @@ const DEFINITIONS = {
       ferran: 3,
       rocha: 3,
       prado: 2,
-      sosa: 2,
+      robledo: 2,
       benitez: 2,
       meteorShot: 3,
       lightningDribble: 2,
@@ -730,7 +746,7 @@ const DEFINITIONS = {
       clearance: 2,
       collision: 2,
       recovery: 1,
-      highPress: 1,
+      highBlock: 1,
       nationalTeam: 1,
       headwind: 1,
       mud: 1,
@@ -756,8 +772,8 @@ const DEFINITIONS = {
       marco: 2,
       rios: 2,
       lima: 2,
-      pereyra: 3,
-      ibarra: 2,
+      saavedra: 3,
+      sosa: 2,
       silkPass: 2,
       slideTackle: 2,
       interception: 2,

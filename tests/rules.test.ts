@@ -76,3 +76,48 @@ describe('pass receiver', () => {
     expect(g.passReceiver(d)).toBeNull();
   });
 });
+
+describe('Preludio balance', () => {
+  it('Bloque Alto gives an extra Press only when the ball starts in the rival Defensa', () => {
+    const block = CARDS.highBlock;
+    if (block.type !== 'tactic' || !block.tactic?.extraPress) throw new Error('highBlock is a tactic');
+    const g = newGame();
+    g.ball = { owner: 'B', zone: 0 };
+    expect(block.tactic.extraPress(g, 'A')).toBe(1);
+    g.ball = { owner: 'B', zone: 1 };
+    expect(block.tactic.extraPress(g, 'A')).toBe(0);
+  });
+
+  it('Recuperación returns any player card from the bench', () => {
+    const g = newGame();
+    const S = g.sides.A;
+    S.bench = [
+      { uid: 9301, cardId: 'leo', owner: 'A' },
+      { uid: 9302, cardId: 'nutmeg', owner: 'A' },
+    ];
+    S.hand = [];
+    g.recoverPlayer('A');
+    expect(S.hand.map((c) => c.cardId)).toEqual(['leo']);
+  });
+
+  it('only one Captain Armband on the pitch, counting both teams', () => {
+    const g = newGame();
+    const unit = (uid: number, owner: 'A' | 'B') => ({
+      uid,
+      cardId: 'rios',
+      owner,
+      line: 'MID' as const,
+      exhausted: false,
+      enteredTurn: 0,
+      yellow: 0,
+      flags: {},
+      equipment: null as null | { uid: number; cardId: string; owner: 'A' | 'B' },
+    });
+    const a = unit(9401, 'A');
+    const b = unit(9402, 'B');
+    b.equipment = { uid: 9403, cardId: 'captainArmband', owner: 'B' };
+    g.sides.A.lines.MID = [a] as never;
+    g.sides.B.lines.MID = [b] as never;
+    expect(g.equipTargets('A', { uid: 9404, cardId: 'captainArmband', owner: 'A' })).toEqual([]);
+  });
+});

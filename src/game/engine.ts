@@ -179,6 +179,7 @@ export class Game implements GameApi {
         momentum: 0,
         bonus: 0,
         pressUsed: 0,
+        pressLimit: 1,
         restUsed: false,
         coach: list.coach ?? null,
         coachUsed: false,
@@ -286,7 +287,8 @@ export class Game implements GameApi {
     const c = this.card(inst);
     if (c.type !== 'equipment') return [];
     const e = c.equipment;
-    if (e.unique && this.allUnits(side).some((u) => u.equipment && u.equipment.cardId === inst.cardId)) return [];
+    const inPlay = (s: Side) => this.allUnits(s).some((u) => u.equipment && u.equipment.cardId === inst.cardId);
+    if (e.unique && (inPlay('A') || inPlay('B'))) return [];
     return this.allUnits(side).filter(
       (u) => !u.equipment && (!e.onlyPosition || this.playerCard(u).position === e.onlyPosition),
     );
@@ -318,9 +320,11 @@ export class Game implements GameApi {
     this.removeUnit(u, 'injury');
     this.say(t('game.log.injured', { player: cardName(u.cardId) }), u.owner, 'warn');
   }
-  recoverInjured(side: Side): void {
+  recoverPlayer(side: Side): void {
     const S = this.sides[side];
-    const list = S.bench.filter((c) => c.injured).sort((a, b) => this.card(b).cost - this.card(a).cost);
+    const list = S.bench
+      .filter((c) => this.card(c).type === 'player')
+      .sort((a, b) => this.card(b).cost - this.card(a).cost);
     const c = list[0];
     if (!c) return;
     S.bench = S.bench.filter((x) => x !== c);
@@ -655,13 +659,7 @@ export class Game implements GameApi {
     const S = this.sides[side];
     const out: ActionPreview[] = [];
     if (this.ball.owner !== side) {
-      const limit =
-        1 +
-        S.tactics.reduce((a, tac) => {
-          const c = this.card(tac);
-          return a + (c.type === 'tactic' ? c.tactic?.extraPress || 0 : 0);
-        }, 0);
-      if (S.pressUsed >= limit) return [];
+      if (S.pressUsed >= S.pressLimit) return [];
       const line = PRESS_LINE[this.ball.zone];
       const actors = this.lineUnits(side, line).filter((u) => !u.exhausted && !this.isWarmingUp(u));
       const cands: (Unit | null)[] = actors.length ? actors : S.restUsed ? [] : [null];
@@ -1299,6 +1297,12 @@ export class Game implements GameApi {
     await this.ctrl[side].turnPhase(this, side, 'planning');
     if (this.over) return;
     this.phase = 'play';
+    S.pressLimit =
+      1 +
+      S.tactics.reduce((a, tac) => {
+        const c = this.card(tac);
+        return a + (c.type === 'tactic' && c.tactic?.extraPress ? c.tactic.extraPress(this, side) : 0);
+      }, 0);
     this.emit();
     await this.ctrl[side].turnPhase(this, side, 'play');
     if (this.over) return;
