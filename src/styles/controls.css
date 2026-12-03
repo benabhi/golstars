@@ -1,0 +1,124 @@
+/* Buttons and headings shared by the menu, the side panel and the dialogs. */
+.heading {
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 13px;
+  color: var(--gold);
+  margin: 6px 0;
+}
+.btn-big {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(180deg, #ffd45a, #f5a400);
+  color: var(--night);
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 17px;
+  padding: 11px;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 0 #a86a00,
+    0 8px 18px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.btn-big:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #a86a00;
+}
+.btn-big.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.btn-big:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.pill.on {
+  background: var(--gold);
+  color: var(--night);
+  border-color: var(--gold);
+}
+.top-btn {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  color: var(--gold);
+}
+.top-btn:hover {
+  border-color: var(--gold);
+}
+.wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 8px 2px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1s infinite alternate;
+}
+
+/* app title lettering */
+.logo {
+  font-family: 'Bebas Neue';
+  font-size: clamp(60px, calc(var(--vh) * 10.5), 130px);
+  line-height: 0.85;
+  letter-spacing: 3px;
+  background-image:
+    linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%),
+    linear-gradient(180deg, #fff 0%, #ffe9a8 45%, #f5b82e 60%, #e07b00 100%);
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+  background-position:
+    160% 0,
+    0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 #7a1219) drop-shadow(0 0 30px rgba(245, 184, 46, 0.45));
+  transform: skew(-6deg);
+  white-space: nowrap;
+  animation: shine 5s ease-in-out 1.6s infinite;
+}
+@keyframes shine {
+  0% {
+    background-position:
+      160% 0,
+      0 0;
+  }
+  45%,
+  100% {
+    background-position:
+      -60% 0,
+      0 0;
+  }
+}

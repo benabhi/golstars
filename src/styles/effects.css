@@ -1,0 +1,243 @@
+/* Effects layer (#fx): rival card reveal, turn banner and goal celebration.
+   Also the hover preview (#peek). */
+
+#fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 150;
+  overflow: hidden;
+}
+
+/* rival card reveal: centred on screen, then it flies to its place */
+.reveal {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+}
+.reveal-inner {
+  position: relative;
+  margin: -165px 0 0 -118px;
+}
+.reveal-label {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 14px;
+  padding: 3px 12px;
+  border-radius: 6px;
+}
+
+/* turn banner */
+.turn-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42%;
+  height: 104px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.turn-banner .banner-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bcol) 40%, transparent),
+    var(--bcol) 20%,
+    var(--bcol) 80%,
+    color-mix(in srgb, var(--bcol) 40%, transparent)
+  );
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.turn-banner .banner-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0 14px, transparent 14px 40px);
+}
+.turn-banner .banner-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #ffd45a 20%, #fff3c4 50%, #ffd45a 80%, transparent);
+}
+.turn-banner .banner-text {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  color: #fff;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+.turn-banner b {
+  font-family: 'Bebas Neue';
+  font-weight: 400;
+  font-size: 70px;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+.turn-banner small {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* goal celebration */
+.goal-fx {
+  position: absolute;
+  inset: 0;
+}
+.goal-fx .goal-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #fff, rgba(255, 255, 255, 0.6) 40%, transparent 75%);
+}
+.goal-fx .goal-band {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 45%;
+  height: 220px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--gc) 85%, #000) 12%,
+    var(--gc) 50%,
+    color-mix(in srgb, var(--gc) 85%, #000) 88%,
+    transparent
+  );
+  box-shadow: 0 0 80px color-mix(in srgb, var(--gc) 60%, transparent);
+}
+.goal-fx .goal-rays {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 1400px;
+  height: 1400px;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 232, 150, 0.28) 0 6deg, transparent 6deg 18deg);
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%);
+  mask: radial-gradient(circle, #000 10%, transparent 62%);
+}
+.goal-text {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.goal-text .goal-word {
+  display: flex;
+  justify-content: center;
+  font-family: 'Bebas Neue';
+  font-size: min(calc(var(--vw) * 24), 200px);
+  line-height: 0.85;
+  letter-spacing: 4px;
+}
+.goal-text .goal-word span {
+  display: inline-block;
+  background: linear-gradient(180deg, #fff 0%, #fff6d6 40%, #ffd45a 62%, #e07b00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.45)) drop-shadow(0 0 24px rgba(255, 214, 90, 0.6));
+}
+.goal-text .goal-sub {
+  margin-top: 10px;
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 8px #000;
+}
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+/* hover preview: the full card (with live stats for players on the pitch) */
+#peek {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  z-index: 90;
+  pointer-events: none;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+#peek.on {
+  opacity: 1;
+}
+.peek-info {
+  margin-top: 8px;
+  width: var(--cw);
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(6, 12, 30, 0.95);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.35;
+  color: #dfe4f3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+.peek-info .title {
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.peek-info b {
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  color: #fff;
+  margin-right: 3px;
+}
+.peek-info em {
+  font-style: normal;
+}
+.peek-info em.up {
+  color: #7dffb0;
+}
+.peek-info em.down {
+  color: #ff9aa2;
+}
+.peek-info .status {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 3px solid #3b4566;
+}
+.peek-info .status.warm {
+  border-color: #ff9a3c;
+}
+.peek-info .status.yellow {
+  border-color: #ffd400;
+}
+.peek-info .status.out-of-position {
+  border-color: #e63946;
+}

@@ -1,0 +1,218 @@
+/* ---------- your hand, fanned at the bottom ---------- */
+.hand {
+  position: fixed;
+  left: 162px;
+  right: calc(var(--sidew) + 24px);
+  bottom: 0;
+  height: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.hand-card {
+  --s: var(--bs);
+  --r: var(--br);
+  --y: var(--by);
+  --drop: var(--bdrop);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--cw);
+  height: var(--ch);
+  margin-left: calc(var(--cw) / -2);
+  pointer-events: auto;
+  cursor: grab;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(var(--x) + var(--push, 0px))) translateY(calc(var(--y) + var(--drop))) rotate(var(--r))
+    scale(var(--s, 0.5));
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1),
+    filter 0.2s;
+  z-index: var(--z);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hand-card.can .card {
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 26px 6px rgba(245, 184, 46, 0.65),
+    0 12px 34px rgba(0, 0, 0, 0.6);
+}
+.hand-card.off .card {
+  filter: saturate(0.45) brightness(0.72);
+}
+@media (hover: hover) {
+  .hand-card:hover {
+    --s: 1;
+    --r: 0deg;
+    --y: 0px;
+    --drop: -6px;
+    z-index: 80;
+    transition-duration: 0.16s;
+  }
+  .hand-card:hover ~ .hand-card {
+    --push: 70px;
+  }
+  .hand-card:has(~ .hand-card:hover) {
+    --push: -70px;
+  }
+}
+.hand-card.dragging {
+  opacity: 0.25;
+}
+body.dragging .hand-card {
+  pointer-events: none;
+}
+
+/* type tab on top of each card */
+.hand-card .hand-tab {
+  position: absolute;
+  left: 14px;
+  top: -30px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px 9px 0 0;
+  display: flex;
+  align-items: center;
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--tc);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: -1;
+}
+.t-player {
+  --tc: #2f6fe0;
+}
+.t-technique {
+  --tc: #e0453f;
+}
+.t-quick {
+  --tc: #d99a00;
+}
+.t-tactic {
+  --tc: #7b4dd8;
+}
+.t-condition {
+  --tc: #8a6337;
+}
+.t-equipment {
+  --tc: #53627c;
+}
+.hand-card.dim {
+  --drop: calc(var(--bdrop) + 40px);
+}
+.hand-card.dim .card,
+.hand-card.dim .hand-tab {
+  filter: saturate(0.25) brightness(0.5);
+}
+.hand-card.pick {
+  --drop: calc(var(--bdrop) - 34px);
+}
+.hand-card.pick .hand-tab {
+  box-shadow:
+    0 0 18px var(--tc),
+    0 -2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* type filter (keys 1-6) and sort */
+.hand-bar {
+  position: fixed;
+  left: 12px;
+  bottom: 8px;
+  width: 142px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  pointer-events: auto;
+  z-index: 31;
+}
+.hand-filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 6px 0 3px;
+  border-radius: 6px;
+  background: rgba(9, 16, 38, 0.85);
+  border: 1px solid var(--line);
+  color: #dfe6f7;
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+  border-left: 4px solid var(--tc, #888);
+}
+.hand-filter span {
+  flex: 1;
+}
+.hand-filter b {
+  font-size: 13px;
+  color: #fff;
+}
+.hand-filter kbd {
+  min-width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  font: 700 10px/1 'Barlow Condensed';
+  color: var(--muted);
+}
+.hand-filter:hover {
+  border-color: var(--tc, var(--gold));
+}
+.hand-filter.on {
+  background: var(--tc);
+  border-color: var(--tc);
+  color: #fff;
+}
+.hand-filter.on kbd {
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+.hand-filter:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.hand-filter.sort {
+  grid-column: 1/-1;
+  --tc: var(--gold);
+}
+.hand-filter.sort kbd {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+}
+
+/* drag and drop */
+.ghost {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.6) rotate(-4deg);
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+}
+#hand-insert {
+  position: fixed;
+  bottom: 6px;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--gold);
+  box-shadow: 0 0 16px var(--gold);
+  z-index: 210;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+#hand-insert.on {
+  opacity: 1;
+}

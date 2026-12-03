@@ -1,0 +1,34 @@
+/* Design tokens. Sizes that depend on the screen use --vh / --vw, which the layout
+   script sets in logical pixels (the viewport divided by the zoom factor). */
+:root {
+  --night: #0b1633;
+  --night2: #12224d;
+  --night3: #1b2f63;
+  --line: rgba(150, 175, 255, 0.18);
+  --glass: rgba(9, 16, 38, 0.78);
+  --glass2: rgba(16, 28, 64, 0.86);
+  --gold: #f5b82e;
+  --gold2: #ffd45a;
+  --red: #e63946;
+  --green: #2fbf6b;
+  --blue: #3a86ff;
+  --ink: #e9ecf5;
+  --muted: #9aa6c8;
+
+  /* full card, unit on the pitch, mini card, side panel */
+  --cw: 236px;
+  --ch: 330px;
+  --uh: clamp(62px, calc(var(--vh) * 11), 124px);
+  --uw: calc(var(--uh) * 0.72);
+  --mh: clamp(50px, calc(var(--vh) * 7.2), 80px);
+  --mw: calc(var(--mh) * 0.714);
+  --sidew: clamp(300px, calc(var(--vw) * 24), 400px);
+  --vh: 1vh;
+  --vw: 1vw;
+
+  /* gold gradient shared by the momentum pentagons and the logo */
+  --gold-gradient: linear-gradient(165deg, #fff3c4 0%, #ffd45a 35%, #f5a400 70%, #b86a00 100%);
+  --pentagon: polygon(50% 0, 100% 37%, 81% 100%, 19% 100%, 0 37%);
+
+  color-scheme: dark;
+}

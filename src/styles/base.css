@@ -1,0 +1,202 @@
+/* Reset, page background and small shared pieces. */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #050a18;
+  color: var(--ink);
+  overscroll-behavior: none;
+}
+body {
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.bebas {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* stadium photo behind everything */
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('../assets/stadium-background.jpg') center 30% / cover no-repeat;
+}
+#bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(5, 10, 24, 0.35), rgba(5, 10, 24, 0.88) 75%),
+    linear-gradient(rgba(5, 10, 24, 0.55), rgba(5, 10, 24, 0.75));
+}
+#bg.ken-burns {
+  animation: kenBurns 26s ease-in-out infinite alternate;
+}
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- momentum pentagon (number centred on the centroid) ---------- */
+.pent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 21px;
+  padding-top: 2px;
+  flex: none;
+  clip-path: var(--pentagon);
+  background: var(--gold-gradient);
+  color: var(--night);
+  font-family: 'Bebas Neue';
+  font-size: 15px;
+  line-height: 1;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+.pent > span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+.pent.sm {
+  width: 16px;
+  height: 15px;
+  padding-top: 1.5px;
+  font-size: 11px;
+}
+.pent.lg {
+  width: 38px;
+  height: 36px;
+  padding-top: 3.4px;
+  font-size: 27px;
+}
+.pent.gem {
+  width: 17px;
+  height: 16px;
+  top: 0;
+}
+.pent.gem.used {
+  background: linear-gradient(165deg, #3a4670, #222b4d);
+  box-shadow: none;
+}
+
+/* logo: app-title lettering (white-gold-orange gradient, red shadow) with the star icon */
+.logo-icon {
+  display: inline-block;
+  height: 0.74em;
+  width: auto;
+  margin-right: 0.16em;
+  vertical-align: baseline;
+  position: relative;
+  top: 0.01em;
+}
+
+/* status chips on players (also used in the rules table) */
+.chip {
+  display: inline-block;
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 2px 4px 1px;
+  border-radius: 3px;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  cursor: help;
+}
+.chip.yellow {
+  width: 9px;
+  height: 12px;
+  padding: 0;
+  background: #ffd400;
+  border-radius: 1.5px;
+  box-shadow:
+    0 0 0 1px #000,
+    0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.chip.warm {
+  background: linear-gradient(180deg, #ff9a3c, #d9480f);
+}
+.chip.exhausted {
+  background: #3b4566;
+}
+.chip.out-of-position {
+  background: #b0172a;
+}
+.chip.equipment {
+  background: linear-gradient(180deg, #8d99b8, #4b5675);
+}
+.chip.terrain {
+  background: linear-gradient(180deg, #9a6b3a, #5c3b18);
+}
+.stat-up {
+  color: #7dffb0;
+}
+.stat-down {
+  color: #ff9aa2;
+}
+
+/* help tooltip for everything with data-tip */
+#tooltip {
+  position: fixed;
+  z-index: 300;
+  max-width: 280px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(6, 12, 30, 0.97);
+  border: 1px solid rgba(245, 184, 46, 0.5);
+  color: #eef1fa;
+  font-size: 12.5px;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+#tooltip.on {
+  opacity: 1;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1.04) translate(0, 0);
+  }
+  to {
+    transform: scale(1.16) translate(-2%, -1.5%);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
