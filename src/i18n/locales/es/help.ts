@@ -24,7 +24,7 @@ export const help = {
         {
           icon: 'swap',
           title: 'Mano inicial',
-          text: 'Antes de robar, cada equipo pone un arquero de su mazo en el Arco. Después robás 7: podés cambiarla por una carta menos (7 → 6 → 5…) y mirar la primera del mazo.',
+          text: 'Robás 7. Podés cambiarla por una carta menos (7 → 6 → 5…) y mirar la primera del mazo.',
         },
         {
           icon: 'whistle',

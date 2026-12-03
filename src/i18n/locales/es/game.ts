@@ -131,7 +131,6 @@ export const game = {
     coachUsed: 'DT {coach}: {effect}',
     coachDiscount: 'DT {coach}: {card} cuesta 2 menos.',
     putsPlayer: '{team} pone a {player} en {line}.',
-    startingKeeper: '{team} pone a {player} como arquero titular.',
     putsPlayerOut: '{team} pone a {player} en {line} (fuera de posición: −1 a todo).',
     tactic: '{team} activa la táctica {card}.',
     terrain: '{team} juega {card} en {zone}.',

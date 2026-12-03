@@ -139,7 +139,6 @@ export class Game implements GameApi {
   setPiece: SetPiece | null = null;
   turnOver = false;
   busy = false;
-  private keepersPlaced = false;
   substitutionsFor: { side: Side; max: number } | null = null;
   penaltyKicks: Record<Side, boolean[]> | null = null;
   sides: Record<Side, SideState>;
@@ -1160,29 +1159,7 @@ export class Game implements GameApi {
   }
 
   // ---------------------------------------------------------- match flow
-  /** Starting goalkeeper: before the opening hand, each side puts a keeper from its deck in goal. */
-  placeStartingKeeper(side: Side): void {
-    const S = this.sides[side];
-    const i = S.deck.findIndex((c) => {
-      const cd = this.card(c);
-      return cd.type === 'player' && cd.position === 'GK';
-    });
-    if (i < 0) return;
-    const [inst] = S.deck.splice(i, 1);
-    S.lines.GK.push({ ...inst, line: 'GK', exhausted: false, enteredTurn: 0, yellow: 0, flags: {} });
-    this.say(t('game.log.startingKeeper', { team: S.name, player: cardName(inst.cardId) }), side, 'play');
-  }
-
-  /** Both starting keepers, once (the UI places them before the "VS" screen). */
-  placeStartingKeepers(): void {
-    if (this.keepersPlaced) return;
-    this.keepersPlaced = true;
-    this.placeStartingKeeper('A');
-    this.placeStartingKeeper('B');
-  }
-
   async start(): Promise<void> {
-    this.placeStartingKeepers();
     this.draw('A', 7);
     this.draw('B', 7);
     this.ball = { owner: this.firstSide, zone: 1 };
