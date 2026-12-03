@@ -80,7 +80,7 @@ export const cards: Record<string, CardText> = {
   },
   tacticalFoul: {
     name: 'Falta Táctica',
-    text: 'Falta. Jugala cuando defiendas: +4. Si ganás el duelo, el rival conserva la pelota (tiro libre si fue en su Ataque, penal si fue en el Área). Tu jugador recibe amarilla.',
+    text: 'Falta. Jugala cuando defienda un jugador de campo tuyo (no en una Presión, un Tiro ni un cabezazo): +4. Si ganás el duelo, el rival conserva la pelota (tiro libre si fue en su Ataque, penal si fue en el Área). Tu jugador recibe amarilla.',
     flavor: 'Cortar el avance tiene precio.',
   },
   impossibleSave: {

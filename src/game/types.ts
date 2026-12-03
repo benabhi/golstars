@@ -157,6 +157,8 @@ export interface Duel {
   offside?: boolean;
   autoWin?: boolean;
   foul?: boolean;
+  /** A header from a corner: it cannot win another corner. */
+  fromCorner?: boolean;
   yellowIfLose?: boolean;
   injureIfLose?: boolean;
   onGoal?: (g: GameApi, side: Side) => void;

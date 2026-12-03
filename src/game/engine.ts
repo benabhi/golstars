@@ -396,7 +396,7 @@ export class Game implements GameApi {
     if (this.hasKeyword(u, 'poacher') && stat === 'shot' && duel && duel.zone === 3) add(1, kw('poacher'));
     if (this.hasKeyword(u, 'wall') && stat === 'defense' && this.lineUnits(u.owner, u.line).length === 1)
       add(2, kw('wall'));
-    if (this.hasKeyword(u, 'targetMan') && stat === 'aerial' && duel && duel.kind === 'aerial' && duel.atkUnit === u)
+    if (this.hasKeyword(u, 'targetMan') && stat === 'aerial' && duel && duel.kind === 'header' && duel.atkUnit === u)
       add(2, kw('targetMan'));
     if (this.hasKeyword(u, 'tower') && stat === 'aerial' && duel && duel.kind === 'aerial' && duel.defender === u)
       add(2, kw('tower'));
@@ -464,6 +464,8 @@ export class Game implements GameApi {
         return { ok: false, why: t('game.why.starOnPitch') };
       return { ok: true, line: l };
     }
+    if (c.type === 'tactic' && S.tactics.some((x) => x.cardId === inst.cardId))
+      return { ok: false, why: t('game.why.sameTactic') };
     if (c.type === 'tactic' || c.type === 'condition') return { ok: true };
     if (c.type === 'equipment') {
       const ts = this.equipTargets(side, inst);
@@ -792,7 +794,8 @@ export class Game implements GameApi {
         d.atkUnit = target;
         d.atkStat = 'aerial';
         d.defStat = 'aerial';
-        if (actor && this.stat(actor, 'pass') + (this.hasKeyword(actor, 'setPiece') ? 1 : 0) >= 4)
+        const setPieceCross = type === 'cornerCross' || type === 'freeKickCross';
+        if (actor && this.stat(actor, 'pass') + (setPieceCross && this.hasKeyword(actor, 'setPiece') ? 1 : 0) >= 4)
           d.atkMods.push({ v: 1, src: t('game.modifiers.accurateCross') });
         // the defence chooses: a defender in the air, or the keeper comes out (AER +1)
         const dd = this.defenderFor(opp, 'DEF', 'aerial', d);
@@ -1057,7 +1060,7 @@ export class Game implements GameApi {
         return { win: true, goal: true, d };
       }
       const margin = tt.def - tt.atk;
-      if (d.kind !== 'penalty' && margin <= 1) {
+      if (d.kind !== 'penalty' && !d.fromCorner && margin <= 1) {
         const keeper = d.defender ? cardName(d.defender.cardId) : t('game.backupKeeper');
         this.say(t('game.log.savedCorner', { keeper, result }), d.defSide, 'info', toast);
         this.ball = { owner: d.atkSide, zone: 2 };
@@ -1136,13 +1139,30 @@ export class Game implements GameApi {
       atkMods: [],
       defMods: [],
       techs: [],
+      // a header from a corner cannot win another corner
+      fromCorner: d.type === 'cornerCross',
     };
     if (d.gkOut) this.say(t('game.log.goalEmpty'), d.defSide, 'warn');
     return await this.resolveDuel(h);
   }
 
   // ---------------------------------------------------------- match flow
+  /** Starting goalkeeper: before the opening hand, each side puts a keeper from its deck in goal. */
+  placeStartingKeeper(side: Side): void {
+    const S = this.sides[side];
+    const i = S.deck.findIndex((c) => {
+      const cd = this.card(c);
+      return cd.type === 'player' && cd.position === 'GK';
+    });
+    if (i < 0) return;
+    const [inst] = S.deck.splice(i, 1);
+    S.lines.GK.push({ ...inst, line: 'GK', exhausted: false, enteredTurn: 0, yellow: 0, flags: {} });
+    this.say(t('game.log.startingKeeper', { team: S.name, player: cardName(inst.cardId) }), side, 'play');
+  }
+
   async start(): Promise<void> {
+    this.placeStartingKeeper('A');
+    this.placeStartingKeeper('B');
     this.draw('A', 7);
     this.draw('B', 7);
     this.ball = { owner: this.firstSide, zone: 1 };

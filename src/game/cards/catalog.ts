@@ -404,7 +404,10 @@ const DEFINITIONS = {
       subtype: 'foul',
       role: 'defense',
       canPlay: (_g, d) =>
-        !!d.defender && !['shot', 'header', 'press', 'freeKick', 'penalty'].includes(d.kind) && !d.foul,
+        !!d.defender &&
+        d.defender.line !== 'GK' &&
+        !['shot', 'header', 'press', 'freeKick', 'penalty'].includes(d.kind) &&
+        !d.foul,
       apply: (_g, d) => {
         d.defMods.push(cardMod(4, 'tacticalFoul'));
         d.foul = true;
