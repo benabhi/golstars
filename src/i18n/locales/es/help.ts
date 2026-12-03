@@ -50,7 +50,7 @@ export const help = {
         {
           icon: 'refresh',
           title: 'Inicio',
-          text: 'Tus jugadores se enderezan. Tu Momentum {momentum} se llena hasta el número de ronda (máx. 10).',
+          text: 'Tus jugadores se enderezan. Tu Momentum {momentum} se llena hasta el número de ronda del tiempo: 1 en la primera, 10 en la última. Vuelve a 1 al empezar el segundo tiempo; en el alargue va de 6 a 10.',
         },
         { icon: 'draw', title: 'Robo', text: 'Robás 1 carta (el que saca no roba en su primer turno).' },
         {

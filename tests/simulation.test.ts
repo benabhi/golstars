@@ -44,3 +44,20 @@ describe('AI vs AI simulation', () => {
     });
   }, 60_000);
 });
+
+describe('Momentum per half', () => {
+  it('starts over each half and plays extra time like the end of a half', () => {
+    const g = new Game({
+      controllers: { A: new AIController(), B: new AIController() },
+      decks: { A: deckFor(COACH_IDS[0]), B: deckFor(COACH_IDS[1]) },
+      seed: 1,
+    });
+    const capAt = (round: number) => {
+      g.round = round;
+      return g.momentumCap();
+    };
+    expect([1, 5, 10, 11, 20].map(capAt)).toEqual([1, 5, 10, 1, 10]);
+    g.maxRound = 30;
+    expect([21, 25, 26, 30].map(capAt)).toEqual([6, 10, 6, 10]);
+  });
+});

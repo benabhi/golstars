@@ -17,7 +17,7 @@
   const s = $derived.by(() => {
     void view.frame;
     const S = g.sides[side];
-    const cap = Math.max(S.momentum, Math.min(g.round, 10));
+    const cap = Math.max(S.momentum, g.momentumCap());
     return {
       name: S.name,
       turn: g.turnSide === side && !g.over,

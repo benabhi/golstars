@@ -233,6 +233,15 @@ export class Game implements GameApi {
     if (r <= REGULATION_ROUNDS) return Math.round((r * 45) / HALF_ROUNDS);
     return 90 + Math.round(((r - REGULATION_ROUNDS) * 15) / EXTRA_HALF_ROUNDS);
   }
+  /**
+   * Momentum each turn starts with. It starts over in each half (round 1 of the half = 1,
+   * round 10 = 10); each half of extra time plays like the last 5 rounds of a half (6 to 10).
+   */
+  momentumCap(): number {
+    if (this.round <= REGULATION_ROUNDS) return Math.min(((this.round - 1) % HALF_ROUNDS) + 1, MAX_MOMENTUM);
+    const inHalf = (this.round - REGULATION_ROUNDS - 1) % EXTRA_HALF_ROUNDS;
+    return Math.min(HALF_ROUNDS - EXTRA_HALF_ROUNDS + 1 + inHalf, MAX_MOMENTUM);
+  }
   /** The match is in extra time. */
   inExtraTime(): boolean {
     return this.round > REGULATION_ROUNDS;
@@ -1268,7 +1277,7 @@ export class Game implements GameApi {
       u.exhausted = false;
       u.flags = {};
     }
-    S.momentum = Math.min(this.round, MAX_MOMENTUM) + S.bonus;
+    S.momentum = this.momentumCap() + S.bonus;
     S.bonus = 0;
     const st = this.conditions.stadium;
     const stCard = st ? this.card(st) : null;
