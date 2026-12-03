@@ -11,8 +11,8 @@
   import { setReady } from '../../state/actions';
   import { view, type Versus } from '../../state/session.svelte';
   import { TEAM } from '../../teams';
-  import Card from '../cards/Card.svelte';
   import Overlay from './Overlay.svelte';
+  import ZoomCard from './ZoomCard.svelte';
 
   let { g, v }: { g: Game; v: Versus } = $props();
 
@@ -42,7 +42,7 @@
           <div class="versus-team">
             <span class="crest" style="--tc:{TEAM[side].gradient}">{t(`ui.crest.${side}`)}</span>{s.names[side]}
           </div>
-          <Card cardId={coach.id} data-cid={coach.id} />
+          <ZoomCard cardId={coach.id} data-cid={coach.id} whole />
           <div class="versus-coach">{t('ui.versus.coach')} <b>{cardName(coach.id)}</b></div>
           <div class="styles">
             {#each coach.styles as st (st)}<i style="--c:{STYLE_COLORS[st]}">{t(`game.styles.${st}`)}</i>{/each}
