@@ -63,12 +63,11 @@ const SHOT_KINDS = ['shot', 'freeKick', 'penalty', 'header'];
 const MAX_PER_LINE = 4;
 const HAND_LIMIT = 8;
 const MAX_MOMENTUM = 10;
-/** Rounds per half: 15 rounds of 3 minutes (45'). */
-/** Rounds per half: 10 rounds make 45 minutes. */
-export const HALF_ROUNDS = 10;
+/** Rounds per half: 5 rounds of 9 minutes (45'). */
+export const HALF_ROUNDS = 5;
 export const REGULATION_ROUNDS = HALF_ROUNDS * 2;
-/** Rounds per half of extra time: 5 rounds make 15 minutes. */
-export const EXTRA_HALF_ROUNDS = 5;
+/** Rounds of extra time (cup): 2 rounds of 15 minutes. */
+export const EXTRA_TIME_ROUNDS = 2;
 
 /** The ball zone seen from the other side (0 <-> 2, midfield stays, the box becomes their defence). */
 const mirror = (z: BallZone): BallZone => (z <= 2 ? ((2 - z) as BallZone) : 0);
@@ -231,16 +230,11 @@ export class Game implements GameApi {
   minute(): number {
     const r = Math.min(this.maxRound, this.round);
     if (r <= REGULATION_ROUNDS) return Math.round((r * 45) / HALF_ROUNDS);
-    return 90 + Math.round(((r - REGULATION_ROUNDS) * 15) / EXTRA_HALF_ROUNDS);
+    return 90 + Math.round(((r - REGULATION_ROUNDS) * 30) / EXTRA_TIME_ROUNDS);
   }
-  /**
-   * Momentum each turn starts with. It starts over in each half (round 1 of the half = 1,
-   * round 10 = 10); each half of extra time plays like the last 5 rounds of a half (6 to 10).
-   */
+  /** Momentum each turn starts with: the round number, up to 10. */
   momentumCap(): number {
-    if (this.round <= REGULATION_ROUNDS) return Math.min(((this.round - 1) % HALF_ROUNDS) + 1, MAX_MOMENTUM);
-    const inHalf = (this.round - REGULATION_ROUNDS - 1) % EXTRA_HALF_ROUNDS;
-    return Math.min(HALF_ROUNDS - EXTRA_HALF_ROUNDS + 1 + inHalf, MAX_MOMENTUM);
+    return Math.min(this.round, MAX_MOMENTUM);
   }
   /** The match is in extra time. */
   inExtraTime(): boolean {
@@ -1165,8 +1159,6 @@ export class Game implements GameApi {
         if (this.over) return;
       }
       if (this.round === HALF_ROUNDS) await this.halftime();
-      if (this.round === REGULATION_ROUNDS + EXTRA_HALF_ROUNDS && this.maxRound > REGULATION_ROUNDS)
-        await this.extraTimeBreak();
       if (this.round === this.maxRound) {
         if (this.score.A !== this.score.B) {
           this.finish(this.score.A > this.score.B ? 'A' : 'B', 'final');
@@ -1245,7 +1237,7 @@ export class Game implements GameApi {
   }
 
   async extraTime(): Promise<void> {
-    this.maxRound = REGULATION_ROUNDS + EXTRA_HALF_ROUNDS * 2;
+    this.maxRound = REGULATION_ROUNDS + EXTRA_TIME_ROUNDS;
     this.goldenGoal = true;
     this.phase = 'halftime';
     this.say(t('game.log.extraTime'), null, 'info');
@@ -1253,16 +1245,6 @@ export class Game implements GameApi {
     this.draw('B', 1);
     await this.substitutions(1);
     this.ball = { owner: this.firstSide, zone: 1 };
-    await this.pause(this.delayMs * 2);
-  }
-
-  /** Short break between the two halves of extra time: the other team kicks off. */
-  async extraTimeBreak(): Promise<void> {
-    this.phase = 'halftime';
-    this.say(t('game.log.extraTimeBreak'), null, 'info');
-    this.ball = { owner: other(this.firstSide), zone: 1 };
-    this.carrier = null;
-    this.setPiece = null;
     await this.pause(this.delayMs * 2);
   }
 

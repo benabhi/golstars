@@ -13,8 +13,8 @@ export const help = {
       items: [
         {
           icon: 'clock',
-          title: '2 tiempos de 10 rondas',
-          text: 'Cada tiempo son 45 minutos (90 en total). En cada ronda juega primero un equipo y después el otro.',
+          title: '2 tiempos de 5 rondas',
+          text: 'Cada ronda son 9 minutos: 45 por tiempo, 90 en total. En cada ronda juega primero un equipo y después el otro.',
         },
         {
           icon: 'coach',
@@ -34,7 +34,7 @@ export const help = {
         {
           icon: 'trophy',
           title: 'Modos',
-          text: '<b>Amistoso</b>: el empate vale. <b>Eliminatoria</b>: penales. <b>Copa</b>: alargue de 2 tiempos de 5 rondas con gol de oro (1 cambio y 1 carta), y después penales.',
+          text: '<b>Amistoso</b>: el empate vale. <b>Eliminatoria</b>: penales. <b>Copa</b>: alargue de 2 rondas con gol de oro (1 cambio y 1 carta), y después penales.',
         },
         {
           icon: 'ball',
@@ -50,7 +50,7 @@ export const help = {
         {
           icon: 'refresh',
           title: 'Inicio',
-          text: 'Tus jugadores se enderezan. Tu Momentum {momentum} se llena hasta el número de ronda del tiempo: 1 en la primera, 10 en la última. Vuelve a 1 al empezar el segundo tiempo; en el alargue va de 6 a 10.',
+          text: 'Tus jugadores se enderezan. Tu Momentum {momentum} se llena hasta el número de ronda (máx. 10).',
         },
         { icon: 'draw', title: 'Robo', text: 'Robás 1 carta (el que saca no roba en su primer turno).' },
         {

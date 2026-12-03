@@ -29,8 +29,8 @@ describe('AI vs AI simulation', () => {
       stats.turns += g.turnNo;
       for (const l of g.log) kinds[l.kind] = (kinds[l.kind] || 0) + 1;
       if (g.mode === 'friendly') expect(['final', 'draw']).toContain(g.result?.how);
-      // 2 halves of 10 rounds; the cup adds 2 halves of 5 rounds of extra time
-      expect(g.maxRound).toBe(g.mode === 'cup' && g.result?.how !== 'final' ? 30 : 20);
+      // 2 halves of 5 rounds; the cup adds 2 rounds of extra time
+      expect(g.maxRound).toBe(g.mode === 'cup' && g.result?.how !== 'final' ? 12 : 10);
       expect(g.round).toBeLessThanOrEqual(g.maxRound);
     }
     // a match is not a goalless stalemate on average
@@ -43,21 +43,4 @@ describe('AI vs AI simulation', () => {
       kinds,
     });
   }, 60_000);
-});
-
-describe('Momentum per half', () => {
-  it('starts over each half and plays extra time like the end of a half', () => {
-    const g = new Game({
-      controllers: { A: new AIController(), B: new AIController() },
-      decks: { A: deckFor(COACH_IDS[0]), B: deckFor(COACH_IDS[1]) },
-      seed: 1,
-    });
-    const capAt = (round: number) => {
-      g.round = round;
-      return g.momentumCap();
-    };
-    expect([1, 5, 10, 11, 20].map(capAt)).toEqual([1, 5, 10, 1, 10]);
-    g.maxRound = 30;
-    expect([21, 25, 26, 30].map(capAt)).toEqual([6, 10, 6, 10]);
-  });
 });

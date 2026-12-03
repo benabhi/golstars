@@ -210,9 +210,6 @@
 .timeline .half.extra i {
   background: repeating-linear-gradient(135deg, #8a6a1c 0 4px, #6e5214 4px 8px);
 }
-.timeline .half.extra i.gap {
-  margin-left: 8px;
-}
 .timeline .half span {
   position: absolute;
   left: 0;

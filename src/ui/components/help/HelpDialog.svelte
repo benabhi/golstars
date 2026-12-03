@@ -9,7 +9,7 @@
 
 <script lang="ts">
   import { CARDS } from '../../../game/cards/catalog';
-  import { EXTRA_HALF_ROUNDS, HALF_ROUNDS } from '../../../game/engine';
+  import { EXTRA_TIME_ROUNDS, HALF_ROUNDS } from '../../../game/engine';
   import type { CardDef } from '../../../game/types';
   import { messages, t } from '../../../i18n';
   import { closeModal, zoomCard } from '../../state/actions';
@@ -50,7 +50,7 @@
   }).filter((e) => e.id);
 
   const HALF = HALF_ROUNDS;
-  const EXTRA_HALF = EXTRA_HALF_ROUNDS;
+  const EXTRA = EXTRA_TIME_ROUNDS;
 </script>
 
 <Overlay class="help-overlay">
@@ -89,7 +89,7 @@
                 <span>2º · 45'–90'</span>
               </div>
               <div class="half extra">
-                {#each Array(EXTRA_HALF * 2) as _, i (i)}<i class={{ gap: i === EXTRA_HALF }}></i>{/each}
+                {#each Array(EXTRA) as _, i (i)}<i></i>{/each}
                 <span>{t('ui.hud.extraTimeShort')} · 90'–120'</span>
               </div>
             </div>
