@@ -230,6 +230,7 @@ export interface GameApi {
   allUnits(side: Side): Unit[];
   lineUnits(side: Side, line: Line): Unit[];
   hasKeyword(u: Unit | null | undefined, kw: KeywordId): boolean;
+  passReceiver(d: Duel): Unit | null;
   zoneOf(u: Unit | null): PitchZone | null;
   draw(side: Side, n?: number): void;
   recoverInjured(side: Side): void;

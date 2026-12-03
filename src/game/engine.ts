@@ -709,6 +709,18 @@ export class Game implements GameApi {
     return out;
   }
 
+  /**
+   * The teammate who receives a Pass, named when it is declared: a player of the line
+   * where the ball arrives (a Speedy one first, since offside cannot catch them), or the
+   * rest of the team (null) when that line is empty.
+   */
+  passReceiver(d: Duel): Unit | null {
+    const step = d.actor?.flags.throughBall ? 2 : 1;
+    const line = ACTOR_LINE[Math.min(3, d.zone + step)];
+    const mates = this.lineUnits(d.atkSide, line).filter((u) => u !== d.actor);
+    return mates.find((u) => this.hasKeyword(u, 'speedy')) ?? mates[0] ?? null;
+  }
+
   /** Best player in attack to head a cross (Target Man can do it while exhausted). */
   headerTargetFor(side: Side, crosser: Unit | null): Unit | null {
     let best: Unit | null = null;

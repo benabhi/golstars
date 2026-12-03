@@ -440,7 +440,8 @@ const DEFINITIONS = {
       role: 'defense',
       canPlay: (_g, d) => d.kind === 'pass' && d.zone >= 1,
       apply: (g, d, side) => {
-        const ok = g.lineUnits(side, 'DEF').length >= 2 && !(d.actor && g.hasKeyword(d.actor, 'speedy'));
+        const receiver = g.passReceiver(d);
+        const ok = g.lineUnits(side, 'DEF').length >= 2 && !(receiver && g.hasKeyword(receiver, 'speedy'));
         if (ok) d.offside = true;
         else d.autoWin = true;
       },

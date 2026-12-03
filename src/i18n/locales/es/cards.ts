@@ -90,7 +90,7 @@ export const cards: Record<string, CardText> = {
   },
   offsideTrap: {
     name: 'Trampa del Offside',
-    text: 'Jugala cuando el rival haga un Pase hacia su Ataque o al Área. Si tenés 2 o más jugadores en tu Defensa y el atacante no es Veloz, el Pase se anula y la pelota es tuya. Si no, el Pase tiene éxito.',
+    text: 'Jugala cuando el rival haga un Pase hacia su Ataque o al Área. Si tenés 2 o más jugadores en tu Defensa y el receptor no tiene Veloz, el Pase se anula y recuperás la pelota en tu Defensa. Si no, el Pase tiene éxito.',
     flavor: '¡Bandera arriba!',
   },
   placedShot: {

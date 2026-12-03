@@ -52,3 +52,31 @@ describe('rule clarifications', () => {
     expect(foul.quick.canPlay(g, duel, 'B')).toBe(false);
   });
 });
+
+describe('pass receiver', () => {
+  it('is a player of the line where the ball arrives, a Speedy one first', () => {
+    const g = newGame();
+    const speedyId = Object.values(CARDS).find(
+      (c) => c.type === 'player' && c.position === 'FW' && c.keywords.includes('speedy'),
+    )!.id;
+    const plainId = Object.values(CARDS).find(
+      (c) => c.type === 'player' && c.position === 'FW' && !c.keywords.includes('speedy'),
+    )!.id;
+    const unit = (uid: number, cardId: string) => ({
+      uid,
+      cardId,
+      owner: 'A' as const,
+      line: 'ATT' as const,
+      exhausted: false,
+      enteredTurn: 0,
+      yellow: 0,
+      flags: {},
+    });
+    g.sides.A.lines.ATT.push(unit(9101, plainId), unit(9102, speedyId));
+    g.ball = { owner: 'A', zone: 1 };
+    const d = g.buildDuel({ type: 'pass', side: 'A', actor: null });
+    expect(g.passReceiver(d)?.uid).toBe(9102);
+    g.sides.A.lines.ATT = [];
+    expect(g.passReceiver(d)).toBeNull();
+  });
+});
