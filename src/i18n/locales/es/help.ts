@@ -13,8 +13,8 @@ export const help = {
       items: [
         {
           icon: 'clock',
-          title: '2 tiempos de 15 rondas',
-          text: 'Cada ronda son 3 minutos: 45 por tiempo, 90 en total. En cada ronda juega primero un equipo y después el otro.',
+          title: '2 tiempos de 10 rondas',
+          text: 'Cada tiempo son 45 minutos (90 en total). En cada ronda juega primero un equipo y después el otro.',
         },
         {
           icon: 'coach',

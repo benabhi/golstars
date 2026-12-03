@@ -32,14 +32,18 @@ export function runBanner(text: string, sub: string, color: string): Promise<voi
   const txt = b.querySelector('.banner-text') as HTMLElement;
   const T = DURATION;
   busyFor(T + 60);
-  bg.animate(
+  // every animation holds its last (hidden) frame until the banner is removed: without
+  // it, the banner showed in full for a frame between the end of the animation and its
+  // removal, which looked like a flicker right before the next banner
+  const opts = { duration: T, fill: 'forwards' as const };
+  const sweep = bg.animate(
     [
       { clipPath: 'polygon(0 0,0 0,-8% 100%,-8% 100%)' },
       { clipPath: 'polygon(0 0,108% 0,100% 100%,-8% 100%)', offset: 0.2 },
       { clipPath: 'polygon(0 0,108% 0,100% 100%,-8% 100%)', offset: 0.78 },
       { clipPath: 'polygon(108% 0,108% 0,100% 100%,100% 100%)' },
     ],
-    { duration: T, easing: 'cubic-bezier(.7,0,.2,1)' },
+    { ...opts, easing: 'cubic-bezier(.7,0,.2,1)' },
   );
   line.animate(
     [
@@ -48,7 +52,7 @@ export function runBanner(text: string, sub: string, color: string): Promise<voi
       { transform: 'scaleX(1)', opacity: 1, offset: 0.8 },
       { transform: 'scaleX(1)', opacity: 0 },
     ],
-    { duration: T, easing: 'ease-out' },
+    { ...opts, easing: 'ease-out' },
   );
   txt.animate(
     [
@@ -58,12 +62,8 @@ export function runBanner(text: string, sub: string, color: string): Promise<voi
       { transform: 'translateX(14px)', opacity: 1, offset: 0.78 },
       { transform: 'translateX(70px)', opacity: 0 },
     ],
-    { duration: T, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    { ...opts, easing: 'cubic-bezier(.2,.8,.2,1)' },
   );
-  return new Promise((r) =>
-    setTimeout(() => {
-      b.remove();
-      r();
-    }, T + 30),
-  );
+  const done = () => b.remove();
+  return sweep.finished.then(done, done);
 }

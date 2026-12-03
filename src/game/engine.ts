@@ -64,11 +64,11 @@ const MAX_PER_LINE = 4;
 const HAND_LIMIT = 8;
 const MAX_MOMENTUM = 10;
 /** Rounds per half: 15 rounds of 3 minutes (45'). */
-export const HALF_ROUNDS = 15;
+/** Rounds per half: 10 rounds make 45 minutes. */
+export const HALF_ROUNDS = 10;
 export const REGULATION_ROUNDS = HALF_ROUNDS * 2;
-/** Rounds per half of extra time (2 halves of 5 rounds: 15' each). */
+/** Rounds per half of extra time: 5 rounds make 15 minutes. */
 export const EXTRA_HALF_ROUNDS = 5;
-export const MINUTES_PER_ROUND = 3;
 
 /** The ball zone seen from the other side (0 <-> 2, midfield stays, the box becomes their defence). */
 const mirror = (z: BallZone): BallZone => (z <= 2 ? ((2 - z) as BallZone) : 0);
@@ -227,9 +227,11 @@ export class Game implements GameApi {
   teamName(s: Side): string {
     return this.sides[s].name;
   }
-  /** Match clock at the end of the current round (3 minutes per round; 120' with extra time). */
+  /** Match clock at the end of the current round: 45' per half, 15' per half of extra time. */
   minute(): number {
-    return Math.min(this.maxRound, this.round) * MINUTES_PER_ROUND;
+    const r = Math.min(this.maxRound, this.round);
+    if (r <= REGULATION_ROUNDS) return Math.round((r * 45) / HALF_ROUNDS);
+    return 90 + Math.round(((r - REGULATION_ROUNDS) * 15) / EXTRA_HALF_ROUNDS);
   }
   /** The match is in extra time. */
   inExtraTime(): boolean {

@@ -468,7 +468,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 40px;
   width: 100%;
 }
 .versus-side {
@@ -572,6 +572,8 @@
   line-height: 1;
   font-style: italic;
   transform: skewX(-8deg);
+  /* room for the slanted letters: background-clip only paints inside the box */
+  padding: 0.06em 0.16em 0.02em 0.08em;
   background: linear-gradient(180deg, #fff 10%, #ffd76a 45%, #f59e0b 80%);
   -webkit-background-clip: text;
   background-clip: text;

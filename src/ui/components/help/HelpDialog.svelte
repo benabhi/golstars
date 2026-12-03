@@ -9,6 +9,7 @@
 
 <script lang="ts">
   import { CARDS } from '../../../game/cards/catalog';
+  import { EXTRA_HALF_ROUNDS, HALF_ROUNDS } from '../../../game/engine';
   import type { CardDef } from '../../../game/types';
   import { messages, t } from '../../../i18n';
   import { closeModal, zoomCard } from '../../state/actions';
@@ -48,8 +49,8 @@
     return { type, id: list[0]?.id };
   }).filter((e) => e.id);
 
-  const HALF = 15;
-  const EXTRA_HALF = 5;
+  const HALF = HALF_ROUNDS;
+  const EXTRA_HALF = EXTRA_HALF_ROUNDS;
 </script>
 
 <Overlay class="help-overlay">
